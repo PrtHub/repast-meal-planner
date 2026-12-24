@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free Keto Electrolyte & Mineral Replenishment Calculator",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
     canonical: "/tools/electrolyte-calculator",
   },
   openGraph: {
-    title: "Free Keto Electrolyte & Mineral Replenishment Calculator — Repast",
+    images: [OG_IMAGE],
+    title: "Free Keto Electrolyte & Mineral Replenishment Calculator — Ketoplate",
     description:
       "Calculate exact elemental milligrams of Sodium, Potassium, and Magnesium for your keto diet with whole-food kitchen translations.",
-    url: "https://getrepast.app/tools/electrolyte-calculator",
+    url: `${SITE.url}/tools/electrolyte-calculator`,
   },
   twitter: {
     card: "summary_large_image",
@@ -25,9 +27,9 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-    { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
-    { "@type": "ListItem", position: 3, name: "Electrolyte Calculator", item: "https://getrepast.app/tools/electrolyte-calculator" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
+    { "@type": "ListItem", position: 3, name: "Electrolyte Calculator", item: `${SITE.url}/tools/electrolyte-calculator` },
   ],
 };
 

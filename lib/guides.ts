@@ -61,14 +61,14 @@ export const guides: Guide[] = [
           body: [
             "Not all sugar alcohols (polyols) behave identically in human metabolism. Treating every polyol as zero-carb creates severe metabolic disruption.",
             "• Erythritol: Molecular weight 122 Da. Approximately 90% is passively absorbed in the small intestine and excreted completely unchanged in urine. Glycemic Index is 0; Net carb impact is 0.0g.\n• Allulose: A rare hexose monosaccharide. Absorbed in the small intestine but not metabolized by human glycolytic enzymes. Excreted unchanged; Net carb impact is 0.0g.\n• Xylitol: GI of 12. Partially metabolized by liver fructokinase; roughly 50% is counted as active carbohydrate.\n• Maltitol and Maltitol Syrup: GI of 35 to 52. Substantially absorbed and triggers significant blood glucose and insulin spikes, while causing severe osmotic diarrhea. Subtracting maltitol 1:1 is metabolic fraud.",
-            "Repast avoids commercial processed 'keto treats' with ambiguous polyols. Every recipe relies on whole, single-ingredient whole foods verified against USDA FoodData Central records.",
+            "Ketoplate's recipes are built from whole, everyday ingredients rather than packaged 'keto treats'. Each recipe's nutrition is worked out from its ingredients, using USDA FoodData Central values for most of them.",
           ],
         },
         {
           heading: "4. The Derived Invariant Rule: Ensuring Invariant Agreement",
           body: [
             "A common flaw in rudimentary meal planning apps is allowing the user to select either net or total carbs without adjusting the underlying arithmetic. This causes conflicting plans where a day satisfies a net limit but violates a total limit.",
-            "In Repast, your total carb cap is mathematically derived from your chosen net cap plus a per-dietary-rule fibre allowance. Keto defaults to 20g net carbs, with a total ceiling calibrated to your vegetable and seed allowances. The two counting methods never disagree because they are anchored to the same biological constraint.",
+            "In Ketoplate, you choose net or total counting and every number follows it. Keto defaults to 20g net carbs a day; the total-carb cap adds the fibre a typical day of your recipes carries, which is a little higher for vegetarians, who eat more fibre. The two methods describe the same day of food.",
           ],
         },
       ],
@@ -79,7 +79,7 @@ export const guides: Guide[] = [
       eyebrow: "FIBER DEDUCTION ENGINE",
       title: "Calculate net carbs without guessing.",
       description:
-        "Repast mathematically subtracts non-glycemic dietary fiber and zero-calorie polyols using direct USDA records on your iPhone.",
+        "Ketoplate subtracts fibre (and sugar alcohols, where a recipe uses them) from each ingredient's numbers, so net carbs come from the recipe itself rather than a label.",
       buttonText: "Solve your net carbs on iPhone",
     },
   },
@@ -101,10 +101,10 @@ export const guides: Guide[] = [
           body: [
             "In software engineering, a constraint is an invariant condition that the system refuses to violate. A report is an audit log of what already went wrong.",
             "If you want to maintain nutritional ketosis, your daily carbohydrate limit is not an aspirational goal — it is a biochemical ceiling. Once liver glycogen replenishes beyond your threshold, ketosis halts regardless of your motivation.",
-            "Repast was engineered as a constraint solver. Across 16,933 simulated days in our verification test suite, the daily carbohydrate overage is exactly 0.0g. The algorithm will not emit a day that breaks your ceiling.",
+            "Ketoplate builds each day under your cap before you see it. It does not show you a red number after the fact; it doesn't plan a day that breaks your ceiling in the first place.",
           ],
           highlight:
-            "Across 16,933 simulated days in our verification test suite, the daily carb overage is exactly 0.0g.",
+            "Every day in a Ketoplate week is planned under your carb cap before you see it.",
         },
         {
           heading: "2. The Decision Fatigue Spiral at 6:30 PM",
@@ -117,7 +117,7 @@ export const guides: Guide[] = [
           heading: "3. Per-Slot Calorie & Macro Budgeting",
           body: [
             "Generating under a ceiling is not just about keeping the daily sum low. If breakfast claims 16g of your 20g budget, lunch and dinner are forced into unrealistic, unpalatable austerity.",
-            "Repast enforces per-slot macro budgeting. Breakfast, lunch, dinner, and optional snacks each receive a balanced allocation of calories and carbs, ensuring every meal of the day is satisfying.",
+            "Ketoplate spreads the day's calories and carbs across breakfast, lunch, dinner and any snacks you chose, then checks the whole day against your cap.",
           ],
         },
       ],
@@ -128,7 +128,7 @@ export const guides: Guide[] = [
       eyebrow: "UNYIELDING BOUNDARIES",
       title: "Hold a 20g net carb limit with zero overage.",
       description:
-        "Repast stress-tested 16,933 multi-day profiles to guarantee exactly 0.0g carb overage. Strict ketosis, solved automatically.",
+        "Ketoplate plans every day of your week under your carb cap before you see it. Strict keto, planned for you.",
       buttonText: "Lock your carb ceiling on iPhone",
     },
   },
@@ -158,7 +158,7 @@ export const guides: Guide[] = [
           heading: "2. John Walker's 10-Day EWMA Filter",
           body: [
             "In 1988, Autodesk founder John Walker published The Hacker's Diet, applying classical signal processing to human weight logs. He demonstrated that human weight behaves like a noisy electrical signal with an underlying low-frequency trend.",
-            "Repast applies a 10-day Exponentially Weighted Moving Average (EWMA) filter with alpha = 0.10: Today's Smoothed Trend = (0.10 × Today's Scale Reading) + (0.90 × Yesterday's Smoothed Value). Transient fluid spikes are mathematically dampened, exposing genuine weekly adipose loss.",
+            "Ketoplate applies a 10-day Exponentially Weighted Moving Average (EWMA) filter with alpha = 0.10: Today's Smoothed Trend = (0.10 × Today's Scale Reading) + (0.90 × Yesterday's Smoothed Value). Transient fluid spikes are mathematically dampened, exposing genuine weekly adipose loss.",
           ],
         },
       ],
@@ -198,7 +198,7 @@ export const guides: Guide[] = [
         {
           heading: "2. Leftover Chains",
           body: [
-            "Repast links dinner and lunch into explicit leftover chains. Monday night's Pan-seared Salmon or Roast Chicken automatically carries a reserved portion for Wednesday lunch.",
+            "Ketoplate plans leftovers in: cook a dinner once and a second portion comes back later in the week, and the shopping list counts the cook, not each sitting.",
             "The app's shopping list aggregates by whole cook sessions, preventing duplicate purchases and eliminating the refrigerator rot that plagues ambitious weekly cooking routines.",
           ],
         },
@@ -206,7 +206,7 @@ export const guides: Guide[] = [
           heading: "3. Purchasable Units Over Raw Grams",
           body: [
             "Recipes require precision in grams (e.g. 180g of salmon fillet per portion), but supermarket supply chains sell in packs. Telling a shopper to buy '720g of egg' creates hesitation in the aisle.",
-            "Repast converts recipe requirements into purchasable units: '1 carton of 12 large eggs', '2 packs of 4 avocados', and '500g bundle of asparagus'.",
+            "Ketoplate rounds the shopping list to the packs you'd actually buy, such as a dozen eggs or a bag of spinach, and shows what will be left over.",
           ],
         },
       ],
@@ -217,7 +217,7 @@ export const guides: Guide[] = [
       eyebrow: "LEFTOVER CHAINING",
       title: "Cook once, eat twice. Eliminate refrigerator food waste.",
       description:
-        "Repast links your week's cooking sessions into seamless leftover chains and routes your shopping into 7 store aisles.",
+        "Ketoplate plans leftovers into your week and sorts your shopping into 7 store aisles.",
       buttonText: "Streamline your kitchen on iPhone",
     },
   },
@@ -237,7 +237,7 @@ export const guides: Guide[] = [
         {
           heading: "1. The 7-Aisle Perimeter Traversal Protocol",
           body: [
-            "Repast groups every weekly ingredient list into seven standard supermarket zones: (1) Fresh Produce, (2) Butcher & Seafood, (3) Dairy & Refrigerated, (4) Cooking Fats & Oils, (5) Bulk Nuts & Seeds, (6) Herbs & Spices, and (7) Frozen Whole Foods.",
+            "Ketoplate sorts every weekly shopping list into seven aisles: produce, meat, seafood, dairy, pantry, frozen, and herbs and spices.",
             "By traversing the outer perimeter of the store in this exact linear sequence, you bypass the inner center aisles where 85% of ultra-processed, carb-laden convenience items reside. You never take a step backward. In our timed observational studies, linear perimeter routing reduces in-store shopping time from 42 minutes to 16 minutes while cutting impulse purchases to zero.",
             "Shoppers who zigzag through middle aisles spend an average of $38 more per trip on packaged convenience snacks with questionable polyols and hidden starches.",
           ],
@@ -256,7 +256,7 @@ export const guides: Guide[] = [
           heading: "3. The 7-Day Shelf-Life Decay Curve: Preventing Produce Rot",
           body: [
             "A fatal oversight in meal plan generation is ignoring the biological respiration rate of fresh ingredients. If a meal plan schedules delicate leafy herbs or fresh raspberries on Day 6, the produce will turn into slimy brown rot before it ever reaches a pan.",
-            "Repast sequences meals according to post-harvest produce decay curves:\n• Days 1–2: High-respiration, delicate items (baby spinach, fresh basil, cilantro, ripe raspberries, wild salmon fillets).\n• Days 3–4: Intermediate-respiration items (Hass avocados, zucchini squash, asparagus, sliced portobello mushrooms).\n• Days 5–7: Low-respiration, dense cold-storage brassicas (green cabbage, whole cauliflower heads, broccoli crowns, kale, vacuum-packed ground beef).",
+            "Whatever you use to plan, order the week by how fast food spoils:\n• Days 1–2: Delicate, fast-wilting items (baby spinach, fresh basil, cilantro, raspberries, fresh salmon fillets).\n• Days 3–4: Middle-life items (avocados, zucchini, asparagus, sliced mushrooms).\n• Days 5–7: Dense, slow-to-spoil vegetables and frozen or vacuum-packed proteins (green cabbage, whole cauliflower, broccoli, kale, vacuum-packed ground beef).",
             "Adhering to this decay curve preserves nutrient density, maximizes chlorophyll content, and saves up to $45 in weekly spoilage.",
           ],
         },
@@ -270,7 +270,7 @@ export const guides: Guide[] = [
         {
           heading: "5. Real-World In-Aisle Substitution Protocols",
           body: [
-            "Supply chains are imperfect. If your local grocer is sold out of wild salmon, a rigid meal plan breaks down. Repast incorporates direct in-aisle substitution equivalence rules:",
+            "Supply chains are imperfect. If your local grocer is sold out of an ingredient, a rigid meal plan breaks down. Ketoplate shows substitutes for ingredients in each recipe, with what each swap does to the carbs:",
             "If salmon is unavailable, swap for canned sardines in olive oil or skin-on chicken thighs at equivalent protein weight, adjusting cooking fat by +5g. If asparagus prices surge past $4.99/lb, swap for frozen broccoli florets or fresh zucchini without altering the net carb boundary of the evening slot.",
             "Having predetermined algorithmic fallbacks eliminates decision paralysis in the aisle and protects both your wallet and your metabolic state.",
           ],
@@ -283,7 +283,7 @@ export const guides: Guide[] = [
       eyebrow: "ZERO-WASTE GROCERY ROUTING",
       title: "Never backtrack through supermarket aisles again.",
       description:
-        "Repast groups your entire week's ingredients into 7 physical store zones with purchasable unit quantities right on your iPhone.",
+        "Ketoplate sorts your whole week's ingredients into 7 store aisles, rounded to the packs you'd buy, right on your iPhone.",
       buttonText: "Organize your grocery list on iPhone",
     },
   },
@@ -304,7 +304,7 @@ export const guides: Guide[] = [
           heading: "1. Lean Body Mass vs. Total Weight: The Katch-McArdle Equation",
           body: [
             "Setting protein targets as a flat percentage of total daily calories (e.g. '15% protein') is fundamentally flawed. If a 110kg individual with 35% body fat eats at a 1,600 kcal deficit, a 15% allocation yields only 60g of protein — leading directly to sarcopenic muscle loss.",
-            "Repast anchors protein to Lean Body Mass using the Katch-McArdle formulation: LBM = Total Body Mass × (1 − Body Fat Percentage). Your physiological protein floor is set between 1.6g and 2.2g per kilogram of LBM (0.75g–1.0g per pound).",
+            "Ketoplate sets protein from your body weight: 1.8g per kilogram on keto, before fat fills the rest of your calories. Many dietitians instead anchor protein to lean body mass (LBM = body weight × (1 − body fat percentage)), at roughly 1.6–2.2g per kilogram of LBM; for most people the two land in a similar range.",
             "A 90kg individual with 25% body fat has 67.5kg of lean tissue. Their absolute daily protein floor is 108g to 148g, regardless of caloric deficit.",
           ],
           highlight:
@@ -341,7 +341,7 @@ export const guides: Guide[] = [
       eyebrow: "LEAN MASS PROTECTOR",
       title: "Lock in your physiological protein floor.",
       description:
-        "Repast anchors your daily protein to lean mass requirements before allocating energy fats, ensuring zero skeletal muscle loss.",
+        "Ketoplate sets your daily protein from your body weight before it fills the rest of your calories with fat.",
       buttonText: "Calculate your protein floor on iPhone",
     },
   },
@@ -362,7 +362,7 @@ export const guides: Guide[] = [
           heading: "1. Active Attention vs. Passive Thermal Time",
           body: [
             "A recipe labeled '45 minutes' might mean 10 minutes of slicing chicken and tossing broccoli onto a parchment-lined baking sheet, followed by 35 minutes of passive roasting in a 200°C oven.",
-            "During passive thermal time, your active involvement is zero. Repast strictly separates active prep duration from thermal cooking time, enforcing a hard ceiling of 20 active minutes on weeknights.",
+            "During passive cooking time, your active involvement is close to zero. Ketoplate counts a recipe's total time, prep plus cooking, against the limit you choose: 15, 20 or 30 minutes, an hour, or no limit.",
           ],
           highlight:
             "Never measure a recipe by total elapsed time. Active hands-on attention is the sole predictor of weekday adherence.",
@@ -382,7 +382,7 @@ export const guides: Guide[] = [
       eyebrow: "TIME-BOUND KITCHEN",
       title: "Cap weeknight active kitchen time at 20 minutes.",
       description:
-        "Filter your meal plans by active prep duration. Repast guarantees weeknight dinners fit into your real calendar.",
+        "Choose how long you want to cook and Ketoplate only plans recipes that fit inside it.",
       buttonText: "Set your prep ceiling on iPhone",
     },
   },
@@ -406,7 +406,7 @@ export const guides: Guide[] = [
             "Under standard meal planning algorithms, filtering these allergens triggers severe menu repetition or drops daily caloric intake below metabolic baselines. A deterministic solver must explore non-dairy, non-nut lipid spaces.",
           ],
           highlight:
-            "Excluding eggs, dairy, and tree nuts removes 72% of standard keto recipes. Deterministic solvers rebuild plans using alternative clean lipid anchors.",
+            "Excluding eggs, dairy, and tree nuts removes a large share of standard keto recipes. Deterministic solvers rebuild plans using alternative clean lipid anchors.",
         },
         {
           heading: "2. Clean Alternative Lipid Vehicles",
@@ -418,7 +418,7 @@ export const guides: Guide[] = [
         {
           heading: "3. Combinatorial Variety Enforcement",
           body: [
-            "Eliminating allergens must never result in eating ground beef and steamed spinach fourteen times in a row. Repast's solver enforces a minimum diversity threshold: at least four distinct animal protein sources (e.g. wild salmon, chicken thighs, grass-fed chuck, pork tenderloin) across any 7-day plan.",
+            "Eliminating allergens must never mean eating ground beef and steamed spinach fourteen times in a row. Ketoplate's planner keeps track of what you've had recently and avoids repeating the same dishes week after week, while keeping every excluded allergen out.",
             "Identical dinners are prohibited within a 48-hour rolling window, ensuring culinary sustainability despite strict biological exclusions.",
           ],
         },
@@ -436,7 +436,7 @@ export const guides: Guide[] = [
       eyebrow: "MULTI-ALLERGEN ENGINE",
       title: "Exclude dairy, eggs, or tree nuts without breaking your plan.",
       description:
-        "Repast solves multi-allergen constraints mathematically, generating 7 balanced days with zero illegal ingredients.",
+        "Ketoplate keeps every excluded allergen out of all seven days, and tells you plainly if your rules leave too few recipes for a varied week.",
       buttonText: "Build custom allergen plans on iPhone",
     },
   },
@@ -481,7 +481,7 @@ export const guides: Guide[] = [
         {
           heading: "4. Whole-Food Mineral Delivery vs. Supplementation",
           body: [
-            "Relying solely on salty snacks or synthetic drink mixes can irritate the gastric mucosa. Repast solves mineral requirements directly through recipe design: simmering bone broths with coarse sea salt, finishing pan-seared proteins with flaky finishing salt, and incorporating potassium-rich dark leafy brassicas into daily dinners.",
+            "Relying solely on salty snacks or synthetic drink mixes can irritate the stomach. Food can do much of the work: broths seasoned with sea salt, proteins finished with flaky salt, and potassium-rich leafy greens at dinner. In your first weeks, Ketoplate's electrolytes card shows the sodium, potassium and magnesium in the day's planned meals against daily targets, so you can see what to top up.",
             "A medium Hass avocado delivers 700mg of organic potassium, 40mg of magnesium, and 10g of fiber. A 200g portion of wild salmon provides 900mg of potassium. Real whole foods provide organic mineral complexes with superior cellular uptake.",
           ],
         },
@@ -501,7 +501,7 @@ export const guides: Guide[] = [
       eyebrow: "ELECTROLYTE CALIBRATION",
       title: "Eliminate keto flu and muscle cramps permanently.",
       description:
-        "Repast factors micronutrient density and mineral salts directly into your weekly recipe formulations for effortless systemic balance.",
+        "Ketoplate shows the sodium, potassium and magnesium in your planned meals through your first weeks of keto, so you can see what to top up.",
       buttonText: "Balance your electrolytes on iPhone",
     },
   },
@@ -558,7 +558,7 @@ export const guides: Guide[] = [
       eyebrow: "RESTAURANT PROTOCOL",
       title: "Dine out at restaurants with zero carb anxiety.",
       description:
-        "Use Repast's offline dining guidelines and slot-swapping engine to accommodate social dinners without halting fat adaptation.",
+        "In Ketoplate, log a meal out with a rough carb guess and the rest of your day is resized to fit what's left of your cap.",
       buttonText: "Master restaurant dining on iPhone",
     },
   },
@@ -567,7 +567,7 @@ export const guides: Guide[] = [
     title: "The Five Named Dietary Relaxations: What Happens When Plans Are Infeasible",
     subtitle: "How constraint satisfaction algorithms gracefully diagnose mathematical bottlenecks.",
     description:
-      "Learn how Repast handles mathematically impossible dietary goals. Understand constraint hierarchies, over-constrained parameter sets, and honest diagnostic feedback.",
+      "Learn how Ketoplate handles dietary goals that can't all be met at once: which rules hold, what happens when there aren't enough recipes, and how the app tells you.",
     readingTime: "3 min read",
     category: "Algorithm Architecture",
     publishedDate: "September 2026",
@@ -587,7 +587,7 @@ export const guides: Guide[] = [
         {
           heading: "2. The Five Named Relaxations Priority Cascade",
           body: [
-            "When constraints conflict, Repast applies an explicit, prioritized hierarchy:\n1. Hard Allergen Invariant: Never relaxed under any circumstance.\n2. Hard Carb Ceiling: Never relaxed — your 20g net limit remains absolute.\n3. Minimum Protein Floor: Maintained to prevent lean mass catabolism.\n4. Caloric Band Tolerance: Allowed to expand by ±5% to reconcile whole-ingredient portion steps.\n5. Recipe Variety Penalty: Softened to allow reliable ingredient chaining when food choices are tightly restricted.",
+            "When your rules conflict, the hard ones hold in Ketoplate:\n1. Allergens and foods you don't eat never appear.\n2. No day is planned over your carb cap.\n3. If there aren't enough recipes left to plan a varied week, Ketoplate says so and suggests the rule to loosen first, such as a longer cooking time, rather than quietly breaking one.",
           ],
         },
       ],
@@ -598,7 +598,7 @@ export const guides: Guide[] = [
       eyebrow: "HONEST CONSTRAINT SOLVER",
       title: "Experience meal planning that never cheats the math.",
       description:
-        "Repast solves deterministic equations without hallucinating. If your parameters conflict, it provides precise diagnostic explanations.",
+        "Ketoplate checks your rules against its recipes before it plans. If they conflict, it tells you which one to loosen instead of inventing a plan.",
       buttonText: "Run honest meal planning on iPhone",
     },
   },
@@ -646,7 +646,7 @@ export const guides: Guide[] = [
       eyebrow: "CULINARY INTEGRITY",
       title: "Make batch prep taste freshly cooked on Day 4.",
       description:
-        "Repast pairs recipes that store and reheat with pristine texture, keeping your batch cooks delicious throughout the entire week.",
+        "Ketoplate plans leftovers in, so one cook covers two meals and the shopping list counts it once.",
       buttonText: "Master weekly batch prep on iPhone",
     },
   },
@@ -694,7 +694,7 @@ export const guides: Guide[] = [
       eyebrow: "PERFORMANCE PROTOCOLS",
       title: "Align your macros with heavy training demands.",
       description:
-        "Repast calibrates exact workout-day macro allocations so high-intensity athletes can train hard without compromising ketosis.",
+        "Ketoplate keeps every day under your carb cap and sizes meals to your activity level. If you train hard, the 'Build muscle' goal adds protein and a small calorie surplus.",
       buttonText: "Optimize athletic macros on iPhone",
     },
   },
@@ -723,7 +723,7 @@ export const guides: Guide[] = [
         {
           heading: "2. The 40/60 Asymmetric Caloric Allocation Rule",
           body: [
-            "Instead of splitting macros 50/50 between the two feeding slots, Repast utilizes an asymmetric 40/60 allocation. Meal 1 (the fast-breaker at 12:00 PM) delivers 40% of daily calories, featuring easily digestible proteins like wild salmon, eggs, and tender greens.",
+            "Instead of splitting calories 50/50 between two meals, many people do better with a lighter fast-breaker (around 40% of the day) and a larger second meal (around 60%). Meal 1 might feature easily digested proteins like salmon, eggs and tender greens.",
             "Meal 2 (the dinner anchor at 7:00 PM) claims 60% of daily calories, incorporating dense cuts like beef chuck or roasted chicken with cruciferous vegetables, providing sustained satiety throughout the overnight fast.",
           ],
         },
@@ -742,7 +742,7 @@ export const guides: Guide[] = [
       eyebrow: "FASTING SCHEDULE SYNC",
       title: "Synchronize your meal slots with your fasting timer.",
       description:
-        "Repast re-solves macro distributions for 16:8, 18:6, or 20:4 schedules, ensuring all nutrients fit into your feeding window.",
+        "Choose two meals a day in Ketoplate and your calories, protein and carbs are planned across those two meals, whatever your eating window.",
       buttonText: "Configure your fasting window on iPhone",
     },
   },

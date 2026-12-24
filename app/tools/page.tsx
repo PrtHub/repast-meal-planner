@@ -3,19 +3,21 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AppleIcon from "@/components/AppleIcon";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Interactive Planning Tools",
   description:
-    "Free interactive planning utilities from Repast: Calculate your net carb ceiling, test diet constraint feasibility, and estimate cook-session grocery savings.",
+    "Free interactive planning utilities from Ketoplate: Calculate your net carb ceiling, test diet constraint feasibility, and estimate cook-session grocery savings.",
   alternates: {
     canonical: "/tools",
   },
   openGraph: {
-    title: "Interactive Planning Tools — Repast",
+    images: [OG_IMAGE],
+    title: "Interactive Planning Tools — Ketoplate",
     description:
       "Calculate your net carb ceiling, test dietary feasibility, and estimate cook-session grocery savings.",
-    url: "https://getrepast.app/tools",
+    url: `${SITE.url}/tools`,
   },
 };
 
@@ -74,17 +76,17 @@ export default function ToolsIndexPage() {
   const collectionJsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Interactive Planning Tools — Repast",
+    name: "Interactive Planning Tools — Ketoplate",
     description:
-      "Free interactive planning utilities from Repast: Calculate your net carb ceiling, test diet constraint feasibility, and estimate cook-session grocery savings.",
-    url: "https://getrepast.app/tools",
+      "Free interactive planning utilities from Ketoplate: Calculate your net carb ceiling, test diet constraint feasibility, and estimate cook-session grocery savings.",
+    url: `${SITE.url}/tools`,
     mainEntity: {
       "@type": "ItemList",
       numberOfItems: tools.length,
       itemListElement: tools.map((tool, idx) => ({
         "@type": "ListItem",
         position: idx + 1,
-        url: `https://getrepast.app/tools/${tool.slug}`,
+        url: `${SITE.url}/tools/${tool.slug}`,
         name: tool.title,
       })),
     },
@@ -94,13 +96,13 @@ export default function ToolsIndexPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-      { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+      { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
     ],
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f4ee] text-[#221d19]">
+    <div className="min-h-screen bg-[#f5f7f2] text-[#14281d]">
       <Navbar />
 
       <script
@@ -114,22 +116,22 @@ export default function ToolsIndexPage() {
 
       <main className="max-w-5xl mx-auto px-6 py-16 sm:py-20">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-[#6e655c] mb-6">
-          <Link href="/" className="hover:text-[#221d19]">Home</Link>
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[12px] text-[#4a5b50] mb-6">
+          <Link href="/" className="hover:text-[#14281d]">Home</Link>
           <span>/</span>
-          <span className="text-[#221d19] font-medium">Tools</span>
+          <span className="text-[#14281d] font-medium">Tools</span>
         </nav>
 
         <div className="max-w-2xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f0e4d8] text-[#98421a] text-[11px] font-bold uppercase tracking-[1.4px] mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e6f1da] text-[#17613a] text-[11px] font-bold uppercase tracking-[1.4px] mb-4">
             <span>PLANNING UTILITIES</span>
           </div>
-          <h1 className="text-[44px] sm:text-[56px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#221d19] mb-4">
+          <h1 className="text-[44px] sm:text-[56px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#14281d] mb-4">
             Interactive Planning Tools
           </h1>
-          <p className="text-[16px] sm:text-[17px] leading-[26px] text-[#6e655c]">
-            Test your numbers, verify constraint feasibility, and see how our mathematical solver
-            simplifies weeknight keto cooking.
+          <p className="text-[16px] sm:text-[17px] leading-[26px] text-[#4a5b50]">
+            Free calculators for your carb cap, electrolytes, fasting window and more. No sign-up,
+            nothing saved.
           </p>
         </div>
 
@@ -138,22 +140,22 @@ export default function ToolsIndexPage() {
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="group p-7 sm:p-8 rounded-[24px] bg-white border border-[#e6dfd5] shadow-sm flex flex-col justify-between hover:shadow-md hover:border-[#c05621]/40 transition-all block"
+              className="group p-7 sm:p-8 rounded-[24px] bg-white border border-[#dfe6da] shadow-sm flex flex-col justify-between hover:shadow-md hover:border-[#1e7a46]/40 transition-all block"
             >
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-3">
+                <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#1e7a46] block mb-3">
                   {tool.badge}
                 </span>
-                <h2 className="text-[22px] sm:text-[24px] font-serif-display font-normal text-[#221d19] mb-3 leading-snug group-hover:text-[#c05621] transition-colors">
+                <h2 className="text-[22px] sm:text-[24px] font-serif-display font-normal text-[#14281d] mb-3 leading-snug group-hover:text-[#1e7a46] transition-colors">
                   {tool.title}
                 </h2>
-                <p className="text-[14px] sm:text-[15px] leading-[23px] text-[#6e655c] mb-6">
+                <p className="text-[14px] sm:text-[15px] leading-[23px] text-[#4a5b50] mb-6">
                   {tool.description}
                 </p>
               </div>
 
               <div className="pt-2">
-                <span className="text-[13px] font-bold text-[#c05621] group-hover:text-[#98421a] transition-colors inline-flex items-center gap-1.5">
+                <span className="text-[13px] font-bold text-[#1e7a46] group-hover:text-[#17613a] transition-colors inline-flex items-center gap-1.5">
                   {tool.linkText}
                 </span>
               </div>
@@ -162,15 +164,15 @@ export default function ToolsIndexPage() {
         </div>
 
         {/* Bridge banner */}
-        <div className="p-8 sm:p-10 rounded-[24px] bg-[#221d19] text-[#fff8ee] text-center max-w-3xl mx-auto">
-          <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
+        <div className="p-8 sm:p-10 rounded-[24px] bg-[#14281d] text-[#f5f7f2] text-center max-w-3xl mx-auto">
+          <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#1e7a46] block mb-2">
             ON-DEVICE AUTOMATION
           </span>
           <h2 className="text-[28px] sm:text-[36px] font-serif-display font-normal mb-3">
             Your entire week, decided in two minutes.
           </h2>
-          <p className="text-[15px] text-[#c5bcb0] max-w-xl mx-auto mb-6">
-            Repast connects your biometrics, carb ceilings, leftover chains, and aisle-grouped
+          <p className="text-[15px] text-[#a9b8ad] max-w-xl mx-auto mb-6">
+            Ketoplate connects your biometrics, carb ceilings, leftover chains, and aisle-grouped
             groceries into a unified plan on your iPhone.
           </p>
           <a
@@ -178,7 +180,7 @@ export default function ToolsIndexPage() {
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full btn-primary text-[14px]"
           >
             <AppleIcon className="w-4 h-4 fill-current shrink-0" />
-            <span>Get Repast for iPhone</span>
+            <span>Get Ketoplate for iPhone</span>
           </a>
         </div>
       </main>

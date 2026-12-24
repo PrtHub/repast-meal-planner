@@ -1,28 +1,12 @@
 import type { NextConfig } from "next";
-import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
-export default function nextConfig(phase: string): NextConfig {
-  if (phase === PHASE_DEVELOPMENT_SERVER) {
-    return {
-      async rewrites() {
-        return {
-          beforeFiles: [
-            {
-              source: "/",
-              destination: "/landing.html",
-            },
-          ],
-          afterFiles: [],
-          fallback: [],
-        };
-      },
-    };
-  }
+// A fully static site: `next build` writes plain HTML to ./out, which
+// Cloudflare serves as static assets (see wrangler.jsonc).
+const nextConfig: NextConfig = {
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
+};
 
-  return {
-    output: "export",
-    images: {
-      unoptimized: true,
-    },
-  };
-}
+export default nextConfig;

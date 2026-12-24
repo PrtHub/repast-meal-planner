@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free Intermittent Fasting & Macro Window Solver",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
     canonical: "/tools/fasting-window-solver",
   },
   openGraph: {
-    title: "Free Intermittent Fasting & Macro Window Solver — Repast",
+    images: [OG_IMAGE],
+    title: "Free Intermittent Fasting & Macro Window Solver — Ketoplate",
     description:
       "Calculate your fasting window, asymmetric 40/60 meal distribution, and circadian timeline for 16:8, 18:6, 20:4, or OMAD.",
-    url: "https://getrepast.app/tools/fasting-window-solver",
+    url: `${SITE.url}/tools/fasting-window-solver`,
   },
   twitter: {
     card: "summary_large_image",
@@ -25,9 +27,9 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-    { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
-    { "@type": "ListItem", position: 3, name: "Fasting Window Solver", item: "https://getrepast.app/tools/fasting-window-solver" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
+    { "@type": "ListItem", position: 3, name: "Fasting Window Solver", item: `${SITE.url}/tools/fasting-window-solver` },
   ],
 };
 

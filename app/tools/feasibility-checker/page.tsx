@@ -1,237 +1,185 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import AppleIcon from "@/components/AppleIcon";
+import AppStoreBadge from "@/components/AppStoreBadge";
+import TABLE from "@/lib/feasibility.json";
+
+/*
+ * Every answer here comes from the app itself: lib/feasibility.json is the
+ * output of the app's own filterPool and assertViable (src/core/planner/
+ * viability.ts in the app repo) run over every combination of these inputs,
+ * against the app's recipe library, December 2026. Keto at 20g net, three
+ * meals a day, stove and oven. Re-export it when the library changes.
+ */
+type Row = [number, number, number, number] | [number, number, number, number, string];
+const DATA = TABLE as unknown as Record<string, Row>;
+
+const COOK = [
+  { minutes: 15, label: "15 min" },
+  { minutes: 25, label: "20 min" },
+  { minutes: 40, label: "30 min" },
+  { minutes: 60, label: "1 hour" },
+  { minutes: 999, label: "No limit" },
+];
+
+const RULES = [
+  { value: "none", label: "I eat everything" },
+  { value: "noRedMeat", label: "No red meat" },
+  { value: "pescatarian", label: "Pescatarian" },
+  { value: "vegetarian", label: "Vegetarian" },
+];
+
+const TOGGLES = [
+  { bit: 1, label: "Leave out eggs" },
+  { bit: 2, label: "Leave out dairy" },
+  { bit: 4, label: "Leave out tree nuts" },
+  { bit: 8, label: "Never mushrooms" },
+];
+
+const chip = (on: boolean) =>
+  `rounded-full px-3.5 py-2 text-[14px] font-semibold transition-colors ${
+    on ? "bg-leaf text-white" : "bg-sunken text-ink hover:bg-hair"
+  }`;
 
 export default function FeasibilityCheckerPage() {
-  const [cookTime, setCookTime] = useState<number>(15);
-  const [diet, setDiet] = useState<string>("pescatarian");
-  const [noEggs, setNoEggs] = useState<boolean>(true);
-  const [noDairy, setNoDairy] = useState<boolean>(false);
-  const [noNuts, setNoNuts] = useState<boolean>(false);
-  const [noMushrooms, setNoMushrooms] = useState<boolean>(false);
+  const [cook, setCook] = useState(15);
+  const [rule, setRule] = useState("pescatarian");
+  const [mask, setMask] = useState(1);
+  const [leftovers, setLeftovers] = useState(true);
 
-  // Approximate realistic recipe pool calculation matching §5.2 & §5.10
-  let eligibleCount = 92; // Total main dinner recipes
-
-  // Cook time impact
-  if (cookTime === 15) {
-    eligibleCount = 6; // Only 6 of 92 mains come in under 15 min (§5.10)
-  } else if (cookTime === 30) {
-    eligibleCount = 48;
-  }
-
-  // Diet impact
-  if (diet === "pescatarian") {
-    eligibleCount = Math.round(eligibleCount * 0.45);
-  } else if (diet === "vegetarian") {
-    eligibleCount = Math.round(eligibleCount * 0.35);
-  }
-
-  // Exclusions impact
-  if (noEggs) eligibleCount = Math.max(0, eligibleCount - 3);
-  if (noDairy) eligibleCount = Math.max(0, eligibleCount - 4);
-  if (noNuts) eligibleCount = Math.max(0, eligibleCount - 2);
-  if (noMushrooms) eligibleCount = Math.max(0, eligibleCount - 1);
-
-  const neededCount = 6; // Minimum unique lunch & dinner mains needed for variety without 48h repeat
-  const isBlocked = eligibleCount < neededCount;
+  const row = DATA[`${cook}|${rule}|${mask}|${leftovers ? 1 : 0}`];
+  const [total, breakfast, lunch, dinner] = row;
+  const blocked = row.length > 4;
+  const fix = blocked ? (row[4] as string) : "";
 
   return (
-    <div className="min-h-screen bg-[#f7f4ee] text-[#221d19]">
+    <div className="min-h-screen bg-paper text-ink">
       <Navbar />
 
-      <main className="max-w-4xl mx-auto px-6 py-16">
-        <div className="flex items-center gap-2 text-[12px] text-[#6e655c] mb-6">
-          <Link href="/" className="hover:text-[#221d19]">Home</Link>
+      <main id="main" className="mx-auto max-w-5xl px-6 py-16">
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-[13px] text-ink-2">
+          <Link href="/" className="hover:text-ink">Home</Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#221d19]">Tools</Link>
+          <Link href="/tools" className="hover:text-ink">Tools</Link>
           <span>/</span>
-          <span className="text-[#221d19] font-medium">Feasibility Checker</span>
-        </div>
+          <span className="font-medium text-ink">Feasibility checker</span>
+        </nav>
 
-        <div className="max-w-2xl mb-10">
-          <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
-            CONSTRAINT DIAGNOSTIC
-          </span>
-          <h1 className="text-[38px] sm:text-[50px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#221d19] mb-4">
-            Dietary Constraint Feasibility Checker
-          </h1>
-          <p className="text-[15px] sm:text-[16px] leading-[25px] text-[#6e655c]">
-            An app that always returns a plan is either breaking your rules or feeding you food you
-            hate. Test your constraints to see if they create a mathematical clash or a servable plan.
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-3 inline-flex rounded-full bg-wash px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-[0.14em] text-leaf-press">
+            Can it plan my week?
+          </p>
+          <h1 className="font-display mb-4 text-[40px] leading-[1.05] sm:text-[52px]">Will my rules leave enough recipes?</h1>
+          <p className="text-[17px] leading-relaxed text-ink-2">
+            Pick your cooking time, what you eat and what you leave out. This runs the same check the Ketoplate app runs
+            before it plans a week, against its real recipe library. If there aren&apos;t enough recipes for a varied
+            week, it tells you which one rule to loosen.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-          {/* Controls */}
-          <div className="lg:col-span-6 bg-white p-6 sm:p-7 rounded-[22px] border border-[#e6dfd5] shadow-sm space-y-6">
-            <h2 className="text-[18px] font-bold text-[#221d19] border-b border-[#ede6dc] pb-3">
-              Configure Your Rules
-            </h2>
-
-            {/* Cook Time */}
-            <div>
-              <label className="block text-[13px] font-bold text-[#221d19] mb-1.5">
-                Maximum Weeknight Cooking Time
-              </label>
-              <div className="grid grid-cols-3 gap-2 text-[13px]">
-                {[15, 30, 45].map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setCookTime(t)}
-                    className={`py-2.5 rounded-[10px] border font-semibold ${
-                      cookTime === t
-                        ? "bg-[#221d19] text-white border-[#221d19]"
-                        : "bg-[#f7f4ee] text-[#6e655c] border-[#e6dfd5]"
-                    }`}
-                  >
-                    {t === 45 ? "45+ min" : `Under ${t}m`}
+        <div className="mb-16 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="space-y-7 rounded-[24px] bg-card p-6 shadow-[0_24px_50px_-34px_rgba(20,40,29,0.4)] sm:p-7 lg:col-span-6">
+            <fieldset>
+              <legend className="mb-2.5 text-[14px] font-bold">Cooking time</legend>
+              <div className="flex flex-wrap gap-2">
+                {COOK.map((c) => (
+                  <button key={c.minutes} type="button" aria-pressed={cook === c.minutes} onClick={() => setCook(c.minutes)} className={chip(cook === c.minutes)}>
+                    {c.label}
                   </button>
                 ))}
               </div>
-            </div>
+            </fieldset>
 
-            {/* Diet */}
-            <div>
-              <label className="block text-[13px] font-bold text-[#221d19] mb-1.5">
-                Dietary Framework
-              </label>
-              <select
-                value={diet}
-                onChange={(e) => setDiet(e.target.value)}
-                className="w-full p-2.5 rounded-[10px] border border-[#e6dfd5] text-[13px] bg-[#f7f4ee] font-medium"
-              >
-                <option value="omnivore">Standard Keto (Meat, Poultry, Fish)</option>
-                <option value="pescatarian">Pescatarian (Fish & Seafood only)</option>
-                <option value="vegetarian">Vegetarian (No meat or seafood)</option>
-              </select>
-            </div>
-
-            {/* Exclusions */}
-            <div>
-              <label className="block text-[13px] font-bold text-[#221d19] mb-2">
-                Allergen & Ingredient Exclusions
-              </label>
-              <div className="space-y-2 text-[13px]">
-                <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={noEggs}
-                    onChange={(e) => setNoEggs(e.target.checked)}
-                    className="rounded accent-[#c05621] w-4 h-4"
-                  />
-                  <span>Exclude Eggs (No eggs or egg whites)</span>
-                </label>
-                <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={noDairy}
-                    onChange={(e) => setNoDairy(e.target.checked)}
-                    className="rounded accent-[#c05621] w-4 h-4"
-                  />
-                  <span>Exclude Dairy (No cheese, butter, heavy cream)</span>
-                </label>
-                <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={noNuts}
-                    onChange={(e) => setNoNuts(e.target.checked)}
-                    className="rounded accent-[#c05621] w-4 h-4"
-                  />
-                  <span>Exclude Tree Nuts & Peanuts</span>
-                </label>
-                <label className="flex items-center gap-2.5 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={noMushrooms}
-                    onChange={(e) => setNoMushrooms(e.target.checked)}
-                    className="rounded accent-[#c05621] w-4 h-4"
-                  />
-                  <span>Exclude Mushrooms (Disliked ingredient opt-out)</span>
-                </label>
+            <fieldset>
+              <legend className="mb-2.5 text-[14px] font-bold">You eat</legend>
+              <div className="flex flex-wrap gap-2">
+                {RULES.map((r) => (
+                  <button key={r.value} type="button" aria-pressed={rule === r.value} onClick={() => setRule(r.value)} className={chip(rule === r.value)}>
+                    {r.label}
+                  </button>
+                ))}
               </div>
-            </div>
+            </fieldset>
+
+            <fieldset>
+              <legend className="mb-2.5 text-[14px] font-bold">Leave out</legend>
+              <div className="flex flex-wrap gap-2">
+                {TOGGLES.map((t) => {
+                  const on = (mask & t.bit) !== 0;
+                  return (
+                    <button key={t.bit} type="button" aria-pressed={on} onClick={() => setMask(mask ^ t.bit)} className={chip(on)}>
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend className="mb-2.5 text-[14px] font-bold">Leftovers</legend>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" aria-pressed={leftovers} onClick={() => setLeftovers(true)} className={chip(leftovers)}>
+                  Cook once, eat twice
+                </button>
+                <button type="button" aria-pressed={!leftovers} onClick={() => setLeftovers(false)} className={chip(!leftovers)}>
+                  Something new each meal
+                </button>
+              </div>
+            </fieldset>
           </div>
 
-          {/* Diagnostic Result */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e6dfd5] shadow-sm mb-6">
-              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#6e655c] block mb-2">
-                SOLVER FEASIBILITY VERDICT
-              </span>
-
-              {isBlocked ? (
-                <div>
-                  <div className="flex items-center gap-2 text-[#c2402f] font-bold text-[18px] mb-2">
-                    <span className="w-3 h-3 rounded-full bg-[#c2402f]" />
-                    Constraint Conflict Detected
-                  </div>
-                  <div className="p-4 rounded-[14px] bg-[#fdf6f1] border border-[#f0e4d8] text-[13px] text-[#98421a] leading-relaxed mb-4">
-                    <strong>Not enough lunch + dinner options:</strong> Only {eligibleCount} recipes fit this
-                    profile, but a 7-day week requires at least {neededCount} unique mains to satisfy
-                    variety and nutritional coverage.
-                  </div>
-
-                  <div className="space-y-2 text-[13px] text-[#6e655c] mb-6">
-                    <p>
-                      <strong>Responsible bottleneck:</strong> {cookTime === 15 ? "Under-15-minute prep limit" : "Exclusion combination"}.
-                    </p>
-                    <p>
-                      Repast will never secretly insert red meat or ignore your cook-time rule. Instead,
-                      it names the single relaxation that restores feasibility.
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setCookTime(45)}
-                    className="w-full py-2.5 rounded-[12px] bg-[#f0ebe2] hover:bg-[#e6dfd5] text-[#221d19] font-bold text-[13px] transition-colors"
-                  >
-                    Allow 45-minute meals (Unlocks +{Math.max(1, 48 - eligibleCount)} dishes)
-                  </button>
-                </div>
-              ) : (
-                <div>
-                  <div className="flex items-center gap-2 text-[#2e6e7e] font-bold text-[18px] mb-2">
-                    <span className="w-3 h-3 rounded-full bg-[#2e6e7e]" />
-                    Feasible & Fully Servable
-                  </div>
-                  <div className="p-4 rounded-[14px] bg-[#f0f6f8] border border-[#d2e5ea] text-[13px] text-[#2e6e7e] leading-relaxed mb-4">
-                    <strong>{eligibleCount} eligible recipes available.</strong> Sufficient distinct dishes
-                    exist to generate a complete 7-day plan held strictly under your carb cap with 0g overage.
-                  </div>
-                  <p className="text-[13px] text-[#6e655c] leading-[20px] mb-4">
-                    All recipes meet your {cookTime}-minute limit and respect all specified allergen
-                    exclusions without any compromise.
+          <div className="flex flex-col gap-6 lg:col-span-6">
+            <div className="rounded-[24px] bg-card p-6 shadow-[0_24px_50px_-34px_rgba(20,40,29,0.4)] sm:p-7" aria-live="polite">
+              <p className="mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-3">The answer</p>
+              {blocked ? (
+                <>
+                  <p className="mb-3 flex items-center gap-2 text-[20px] font-bold text-carb-over">
+                    <span className="h-3 w-3 rounded-full bg-carb-over" aria-hidden="true" />
+                    Not enough recipes for a varied week
                   </p>
-                </div>
+                  <p className="mb-4 text-[16px] leading-relaxed text-ink-2">
+                    The app would say so instead of repeating dishes or breaking a rule, and suggest the change that helps most:
+                  </p>
+                  <p className="rounded-[16px] bg-wash px-4 py-3 text-[17px] font-bold text-leaf-press first-letter:uppercase">{fix}</p>
+                </>
+              ) : (
+                <>
+                  <p className="mb-3 flex items-center gap-2 text-[20px] font-bold text-leaf">
+                    <span className="h-3 w-3 rounded-full bg-leaf" aria-hidden="true" />
+                    Yes, there&apos;s enough for a full week
+                  </p>
+                  <p className="text-[16px] leading-relaxed text-ink-2">
+                    Every planned day stays under 20g net carbs and inside your rules.
+                  </p>
+                </>
               )}
+              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-hair pt-5 sm:grid-cols-4">
+                {[
+                  ["Recipes that fit", total],
+                  ["Breakfasts", breakfast],
+                  ["Lunches", lunch],
+                  ["Dinners", dinner],
+                ].map(([label, n]) => (
+                  <div key={label as string}>
+                    <dt className="text-[12px] font-semibold text-ink-3">{label}</dt>
+                    <dd className="font-display m-0 text-[28px] tabular-nums">{n}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-[13px] leading-relaxed text-ink-3">
+                Keto at 20g net carbs, three meals a day, with a stove and oven. A recipe can count as both a lunch and a dinner.
+              </p>
             </div>
 
-            {/* App Bridge Hook */}
-            <div className="p-6 rounded-[22px] bg-[#221d19] text-[#fff8ee]">
-              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
-                HONEST ON-DEVICE SOLVER
-              </span>
-              <h3 className="text-[20px] font-serif-display font-normal mb-2">
-                Get a week that actually respects your rules.
-              </h3>
-              <p className="text-[13px] text-[#c5bcb0] leading-[20px] mb-4">
-                The Repast iOS app runs this solver on-device. If your rules clash, it helps you
-                adjust. When satisfied, it builds your week and single grocery list in seconds.
+            <div className="on-dark rounded-[24px] bg-deep p-6 text-white sm:p-7">
+              <h2 className="font-display mb-2 text-[24px]">Get the week, not just the answer.</h2>
+              <p className="mb-5 text-[15px] leading-relaxed text-white/75">
+                Ketoplate plans seven days of keto meals inside your rules, with one shopping list for all of it.
               </p>
-              <a
-                href="https://apps.apple.com/app/id6807802664"
-                className="w-full py-3 rounded-[12px] btn-primary flex items-center justify-center gap-2 text-center text-[14px]"
-              >
-                <AppleIcon className="w-4 h-4 fill-current shrink-0" />
-                <span>Download Repast on the App Store</span>
-              </a>
+              <AppStoreBadge tone="light" />
             </div>
           </div>
         </div>

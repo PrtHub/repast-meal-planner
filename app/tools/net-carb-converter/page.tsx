@@ -54,7 +54,7 @@ export default function NetCarbConverterPage() {
   );
 
   // Glycemic Impact Status
-  let statusColor = "text-[#2d6a4f] bg-[#eef7ee] border-[#bfe2be]";
+  let statusColor = "text-[#1e7a46] bg-[#eef7ee] border-[#bfe2be]";
   let statusTitle = "Optimal for Strict Ketosis";
   let statusDescription =
     "Minimal glycemic challenge. Hepatic ketogenesis proceeds unhindered.";
@@ -65,7 +65,7 @@ export default function NetCarbConverterPage() {
     statusDescription =
       "Portal glucose spike will trigger acute insulin surge, halting hormone-sensitive lipase (HSL) and suppressing fat burning.";
   } else if (trueMetabolicNetCarbs > 5) {
-    statusColor = "text-[#98421a] bg-[#fdf2ea] border-[#f2cdb8]";
+    statusColor = "text-[#17613a] bg-[#eef6e6] border-[#cfe3b0]";
     statusTitle = "Moderate Impact (Consume with Caution)";
     statusDescription =
       "May elevate postprandial glucose by 15–30 mg/dL and temporarily blunt blood ketone concentrations.";
@@ -76,28 +76,28 @@ export default function NetCarbConverterPage() {
   const highDistressRisk = totalOsmoticPolyols >= 12;
 
   return (
-    <div className="min-h-screen bg-[#f7f4ee] text-[#221d19]">
+    <div className="min-h-screen bg-[#f5f7f2] text-[#14281d]">
       <Navbar />
 
       <main className="max-w-5xl mx-auto px-6 py-16">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[12px] text-[#6e655c] mb-6">
-          <Link href="/" className="hover:text-[#221d19]">Home</Link>
+        <div className="flex items-center gap-2 text-[12px] text-[#4a5b50] mb-6">
+          <Link href="/" className="hover:text-[#14281d]">Home</Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#221d19]">Tools</Link>
+          <Link href="/tools" className="hover:text-[#14281d]">Tools</Link>
           <span>/</span>
-          <span className="text-[#221d19] font-medium">True Net Carb Converter</span>
+          <span className="text-[#14281d] font-medium">True Net Carb Converter</span>
         </div>
 
         {/* Hero Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fdf2ea] text-[#c05621] text-[11px] font-bold uppercase tracking-[1.4px] mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eef6e6] text-[#1e7a46] text-[11px] font-bold uppercase tracking-[1.4px] mb-3">
             <span>LABEL DECEPTION AUDIT</span>
           </div>
-          <h1 className="text-[38px] sm:text-[50px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#221d19] mb-4">
+          <h1 className="text-[38px] sm:text-[50px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#14281d] mb-4">
             True Net Carb & Sugar Alcohol Converter
           </h1>
-          <p className="text-[15px] sm:text-[17px] leading-[26px] text-[#6e655c]">
+          <p className="text-[15px] sm:text-[17px] leading-[26px] text-[#4a5b50]">
             Commercial &apos;keto-friendly&apos; packaged foods routinely deduct 100% of high-glycemic sugar alcohols like maltitol to advertise fake 2g net carbs. Unmask the true metabolic impact on your blood sugar.
           </p>
         </div>
@@ -105,18 +105,18 @@ export default function NetCarbConverterPage() {
         {/* Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           {/* Controls Column */}
-          <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-[24px] border border-[#e6dfd5] shadow-xs space-y-5">
-            <h2 className="text-[18px] font-bold text-[#221d19] border-b border-[#ede6dc] pb-3">
+          <div className="lg:col-span-6 bg-white p-6 sm:p-8 rounded-[24px] border border-[#dfe6da] shadow-xs space-y-5">
+            <h2 className="text-[18px] font-bold text-[#14281d] border-b border-[#e8eee4] pb-3">
               Enter Food Packaging Values (g)
             </h2>
 
             {/* Total Carbs */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-[13px] font-bold text-[#221d19] block">
+                <label className="text-[13px] font-bold text-[#14281d] block">
                   Total Carbohydrates
                 </label>
-                <span className="text-[11px] text-[#8a7f72]">From nutrition facts panel</span>
+                <span className="text-[11px] text-[#5b6b61]">From nutrition facts panel</span>
               </div>
               <input
                 type="number"
@@ -124,17 +124,17 @@ export default function NetCarbConverterPage() {
                 max={200}
                 value={totalCarbs}
                 onChange={(e) => setTotalCarbs(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
 
             {/* Dietary Fiber */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-[13px] font-bold text-[#221d19] block">
+                <label className="text-[13px] font-bold text-[#14281d] block">
                   Dietary Fiber
                 </label>
-                <span className="text-[11px] text-[#8a7f72]">Non-digestible plant polymers (-100%)</span>
+                <span className="text-[11px] text-[#5b6b61]">Non-digestible plant polymers (-100%)</span>
               </div>
               <input
                 type="number"
@@ -142,17 +142,17 @@ export default function NetCarbConverterPage() {
                 max={totalCarbs}
                 value={dietaryFiber}
                 onChange={(e) => setDietaryFiber(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
 
             {/* Erythritol */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-[13px] font-bold text-[#221d19] block">
+                <label className="text-[13px] font-bold text-[#14281d] block">
                   Erythritol
                 </label>
-                <span className="text-[11px] text-[#2d6a4f]">GI: 0 · Safe (-100%)</span>
+                <span className="text-[11px] text-[#1e7a46]">GI: 0 · Safe (-100%)</span>
               </div>
               <input
                 type="number"
@@ -160,17 +160,17 @@ export default function NetCarbConverterPage() {
                 max={50}
                 value={erythritol}
                 onChange={(e) => setErythritol(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
 
             {/* Allulose */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-[13px] font-bold text-[#221d19] block">
+                <label className="text-[13px] font-bold text-[#14281d] block">
                   Allulose (D-Psicose)
                 </label>
-                <span className="text-[11px] text-[#2d6a4f]">GI: 0 · Safe (-100%)</span>
+                <span className="text-[11px] text-[#1e7a46]">GI: 0 · Safe (-100%)</span>
               </div>
               <input
                 type="number"
@@ -178,17 +178,17 @@ export default function NetCarbConverterPage() {
                 max={50}
                 value={allulose}
                 onChange={(e) => setAllulose(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
 
             {/* Maltitol & Sorbitol */}
-            <div className="flex items-center justify-between gap-4 p-3 rounded-xl bg-[#fdf8f5] border border-[#f5ded0]">
+            <div className="flex items-center justify-between gap-4 p-3 rounded-xl bg-[#f9fbf7] border border-[#dcebcb]">
               <div>
-                <label className="text-[13px] font-bold text-[#c05621] block">
+                <label className="text-[13px] font-bold text-[#1e7a46] block">
                   Maltitol / Sorbitol / Syrup
                 </label>
-                <span className="text-[11px] text-[#98421a]">
+                <span className="text-[11px] text-[#17613a]">
                   GI: 35–52 · Deceptive (Only ~45% unabsorbed)
                 </span>
               </div>
@@ -198,17 +198,17 @@ export default function NetCarbConverterPage() {
                 max={50}
                 value={maltitol}
                 onChange={(e) => setMaltitol(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
 
             {/* Xylitol */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-[13px] font-bold text-[#221d19] block">
+                <label className="text-[13px] font-bold text-[#14281d] block">
                   Xylitol / Isomalt
                 </label>
-                <span className="text-[11px] text-[#8a7f72]">GI: 12 · 50% Absorbed</span>
+                <span className="text-[11px] text-[#5b6b61]">GI: 12 · 50% Absorbed</span>
               </div>
               <input
                 type="number"
@@ -216,14 +216,14 @@ export default function NetCarbConverterPage() {
                 max={50}
                 value={xylitol}
                 onChange={(e) => setXylitol(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
 
             {/* Hidden Starches */}
             <div className="flex items-center justify-between gap-4">
               <div>
-                <label className="text-[13px] font-bold text-[#221d19] block">
+                <label className="text-[13px] font-bold text-[#14281d] block">
                   Maltodextrin / Tapioca Starch
                 </label>
                 <span className="text-[11px] text-[#a22a2a]">GI: 110–185! (Spikes glucose higher than sugar)</span>
@@ -234,7 +234,7 @@ export default function NetCarbConverterPage() {
                 max={30}
                 value={hiddenStarches}
                 onChange={(e) => setHiddenStarches(Math.max(0, Number(e.target.value)))}
-                className="w-20 px-3 py-1.5 rounded-lg border border-[#e6dfd5] font-mono text-right font-bold text-[#221d19]"
+                className="w-20 px-3 py-1.5 rounded-lg border border-[#dfe6da] font-mono text-right font-bold text-[#14281d]"
               />
             </div>
           </div>
@@ -242,8 +242,8 @@ export default function NetCarbConverterPage() {
           {/* Results Column */}
           <div className="lg:col-span-6 space-y-6">
             {/* The Head-to-Head Comparison Card */}
-            <div className="p-6 sm:p-8 rounded-[24px] bg-[#221d19] text-[#fff8ee] shadow-md">
-              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
+            <div className="p-6 sm:p-8 rounded-[24px] bg-[#14281d] text-[#f5f7f2] shadow-md">
+              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#1e7a46] block mb-2">
                 VERDICT & METABOLIC TRUTH
               </span>
               <h3 className="text-[22px] sm:text-[26px] font-serif-display font-normal mb-6">
@@ -252,32 +252,32 @@ export default function NetCarbConverterPage() {
 
               <div className="grid grid-cols-2 gap-4 pb-6 border-b border-white/10 mb-6">
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-center">
-                  <div className="text-[11px] uppercase tracking-[1px] text-[#c5bcb0] mb-1">
+                  <div className="text-[11px] uppercase tracking-[1px] text-[#a9b8ad] mb-1">
                     Front Label Claims
                   </div>
                   <div className="text-[34px] sm:text-[40px] font-serif-display font-bold text-white">
                     {claimedNetCarbs}g
                   </div>
-                  <div className="text-[11px] text-[#8a7f72] mt-1">Claimed Net Carbs</div>
+                  <div className="text-[11px] text-[#5b6b61] mt-1">Claimed Net Carbs</div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#c05621]/20 border border-[#c05621]/40 text-center">
-                  <div className="text-[11px] uppercase tracking-[1px] text-[#f7ad86] mb-1 font-bold">
+                <div className="p-4 rounded-2xl bg-[#1e7a46]/20 border border-[#1e7a46]/40 text-center">
+                  <div className="text-[11px] uppercase tracking-[1px] text-[#b8d86b] mb-1 font-bold">
                     True Metabolic Reality
                   </div>
-                  <div className="text-[34px] sm:text-[40px] font-serif-display font-bold text-[#f7ad86]">
+                  <div className="text-[34px] sm:text-[40px] font-serif-display font-bold text-[#b8d86b]">
                     {trueMetabolicNetCarbs}g
                   </div>
-                  <div className="text-[11px] text-[#f7ad86] mt-1 font-medium">
+                  <div className="text-[11px] text-[#b8d86b] mt-1 font-medium">
                     Actual Glycemic Net Carbs
                   </div>
                 </div>
               </div>
 
               {hiddenCarbSurplus > 0 ? (
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-[13px] text-[#ddd5cb] leading-relaxed">
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-[13px] text-[#d5ded0] leading-relaxed">
                   ⚠️ <strong className="text-white">Deception Discrepancy:</strong> This product delivers{" "}
-                  <span className="font-bold text-[#f7ad86]">+{hiddenCarbSurplus}g</span> more glycemic carbohydrates into your portal vein than the front packaging claims, largely due to partially absorbed polyols.
+                  <span className="font-bold text-[#b8d86b]">+{hiddenCarbSurplus}g</span> more glycemic carbohydrates into your portal vein than the front packaging claims, largely due to partially absorbed polyols.
                 </div>
               ) : (
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10 text-[13px] text-[#b4d3b2]">
@@ -301,7 +301,7 @@ export default function NetCarbConverterPage() {
 
             {/* Osmotic Laxation Warning */}
             {highDistressRisk && (
-              <div className="p-5 rounded-[20px] bg-[#fff8f0] border border-[#f3cca8] text-[#843e14]">
+              <div className="p-5 rounded-[20px] bg-[#f9fbf7] border border-[#cfe3b0] text-[#0f4a2b]">
                 <div className="text-[11px] font-bold uppercase tracking-[1.2px] mb-1">
                   DIGESTIVE DISTRESS WARNING
                 </div>
@@ -314,44 +314,44 @@ export default function NetCarbConverterPage() {
         </div>
 
         {/* Scientific Educational Strip */}
-        <div className="p-8 sm:p-10 rounded-[24px] bg-white border border-[#e6dfd5] shadow-xs mb-14 space-y-6">
-          <h2 className="text-[24px] font-serif-display font-normal text-[#221d19]">
+        <div className="p-8 sm:p-10 rounded-[24px] bg-white border border-[#dfe6da] shadow-xs mb-14 space-y-6">
+          <h2 className="text-[24px] font-serif-display font-normal text-[#14281d]">
             The Sweetener Glycemic Index Hierarchy
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-[13px]">
             <div className="p-4 rounded-xl bg-[#f7f9f6] border border-[#d5e6d3]">
-              <div className="font-bold text-[#2d6a4f] text-[15px] mb-1">Allulose & Monk Fruit</div>
+              <div className="font-bold text-[#1e7a46] text-[15px] mb-1">Allulose & Monk Fruit</div>
               <div className="text-[#526456]">GI: 0 · 0% Digested</div>
-              <div className="text-[11px] text-[#6e655c] mt-2">Passes unchanged or excreted in urine. Zero insulin challenge.</div>
+              <div className="text-[11px] text-[#4a5b50] mt-2">Passes unchanged or excreted in urine. Zero insulin challenge.</div>
             </div>
             <div className="p-4 rounded-xl bg-[#f7f9f6] border border-[#d5e6d3]">
-              <div className="font-bold text-[#2d6a4f] text-[15px] mb-1">Erythritol & Stevia</div>
+              <div className="font-bold text-[#1e7a46] text-[15px] mb-1">Erythritol & Stevia</div>
               <div className="text-[#526456]">GI: 0 · Clean Excretion</div>
-              <div className="text-[11px] text-[#6e655c] mt-2">Absorbed in small intestine and excreted in urine without fermenting.</div>
+              <div className="text-[11px] text-[#4a5b50] mt-2">Absorbed in small intestine and excreted in urine without fermenting.</div>
             </div>
-            <div className="p-4 rounded-xl bg-[#fdf7f4] border border-[#f5ded0]">
-              <div className="font-bold text-[#c05621] text-[15px] mb-1">Maltitol & Sorbitol</div>
-              <div className="text-[#98421a]">GI: 35–52 · 55% Digested</div>
-              <div className="text-[11px] text-[#6e655c] mt-2">Spikes blood sugar like wheat bread while causing severe gut distress.</div>
+            <div className="p-4 rounded-xl bg-[#f9fbf7] border border-[#dcebcb]">
+              <div className="font-bold text-[#1e7a46] text-[15px] mb-1">Maltitol & Sorbitol</div>
+              <div className="text-[#17613a]">GI: 35–52 · 55% Digested</div>
+              <div className="text-[11px] text-[#4a5b50] mt-2">Spikes blood sugar like wheat bread while causing severe gut distress.</div>
             </div>
             <div className="p-4 rounded-xl bg-[#faebeb] border border-[#e8b6b6]">
               <div className="font-bold text-[#a22a2a] text-[15px] mb-1">Maltodextrin / Dextrose</div>
               <div className="text-[#a22a2a]">GI: 110–185! · Pure Sugar</div>
-              <div className="text-[11px] text-[#6e655c] mt-2">Industrial starch carriers that spike insulin faster than pure glucose.</div>
+              <div className="text-[11px] text-[#4a5b50] mt-2">Industrial starch carriers that spike insulin faster than pure glucose.</div>
             </div>
           </div>
         </div>
 
         {/* App Bridge Banner */}
-        <div className="p-8 sm:p-10 rounded-[28px] bg-[#221d19] text-[#fff8ee] text-center shadow-lg">
-          <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
-            ZERO-DECEPTION NUTRITION
+        <div className="p-8 sm:p-10 rounded-[28px] bg-[#14281d] text-[#f5f7f2] text-center shadow-lg">
+          <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#1e7a46] block mb-2">
+            NO LABELS TO DECODE
           </span>
           <h3 className="text-[26px] sm:text-[34px] font-serif-display font-normal mb-3 leading-snug">
-            Eat meals with USDA-audited biological receipts.
+            Eat meals with the carbs already worked out.
           </h3>
-          <p className="text-[14px] sm:text-[15px] text-[#c5bcb0] max-w-lg mx-auto mb-7 leading-relaxed">
-            Repast builds weekly plans using real whole foods and verified single ingredients. No deceptive maltitol bars, no hidden starches, and no fake net carb math.
+          <p className="text-[14px] sm:text-[15px] text-[#a9b8ad] max-w-lg mx-auto mb-7 leading-relaxed">
+            Ketoplate builds weekly plans using real whole foods and verified single ingredients. No deceptive maltitol bars, no hidden starches, and no fake net carb math.
           </p>
           <a
             href="https://apps.apple.com/app/id6807802664"

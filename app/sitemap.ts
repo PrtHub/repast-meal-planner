@@ -2,11 +2,12 @@ import type { MetadataRoute } from "next";
 import { guides } from "@/lib/guides";
 import { articles } from "@/lib/articles";
 import { useCases } from "@/lib/useCases";
+import { SITE } from "@/lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://getrepast.app";
+  const baseUrl = `${SITE.url}`;
   const now = new Date();
 
   const coreRoutes: MetadataRoute.Sitemap = [

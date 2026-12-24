@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free Keto Carb Ceiling & Macro Budget Calculator",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
     canonical: "/tools/carb-budget-calculator",
   },
   openGraph: {
-    title: "Free Keto Carb Ceiling & Macro Budget Calculator — Repast",
+    images: [OG_IMAGE],
+    title: "Free Keto Carb Ceiling & Macro Budget Calculator — Ketoplate",
     description:
       "Calculate your BMR, protein floor, and exact net carb ceiling across 5 diet types. Free interactive planning tool.",
-    url: "https://getrepast.app/tools/carb-budget-calculator",
+    url: `${SITE.url}/tools/carb-budget-calculator`,
   },
   twitter: {
     card: "summary_large_image",
@@ -25,9 +27,9 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-    { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
-    { "@type": "ListItem", position: 3, name: "Carb Ceiling Calculator", item: "https://getrepast.app/tools/carb-budget-calculator" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
+    { "@type": "ListItem", position: 3, name: "Carb Ceiling Calculator", item: `${SITE.url}/tools/carb-budget-calculator` },
   ],
 };
 

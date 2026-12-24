@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free Leftover & Cook Session Savings Calculator",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
     canonical: "/tools/leftover-calculator",
   },
   openGraph: {
-    title: "Free Leftover & Cook Session Savings Calculator — Repast",
+    images: [OG_IMAGE],
+    title: "Free Leftover & Cook Session Savings Calculator — Ketoplate",
     description:
       "See how batch cooking and leftover-aware planning cuts grocery spend in half and eliminates food waste.",
-    url: "https://getrepast.app/tools/leftover-calculator",
+    url: `${SITE.url}/tools/leftover-calculator`,
   },
   twitter: {
     card: "summary_large_image",
@@ -25,9 +27,9 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-    { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
-    { "@type": "ListItem", position: 3, name: "Leftover Calculator", item: "https://getrepast.app/tools/leftover-calculator" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
+    { "@type": "ListItem", position: 3, name: "Leftover Calculator", item: `${SITE.url}/tools/leftover-calculator` },
   ],
 };
 

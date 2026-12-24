@@ -31,22 +31,22 @@ export interface UseCase {
 export const useCases: UseCase[] = [
   {
     "slug": "busy-professionals",
-    "title": "Repast for Busy Professionals: Automated Weeknight Keto Without Food Logging",
+    "title": "Ketoplate for Busy Professionals: Automated Weeknight Keto Without Food Logging",
     "targetAudience": "Founders, corporate executives, attorneys, and consultants working 50+ hours a week",
-    "subtitle": "How automated constraint-based meal planning eliminates daily dinner decision fatigue in under 18 minutes a night.",
+    "subtitle": "A week of keto dinners decided on Sunday, with a cook-time limit you set, so weeknights start with a plan instead of a question.",
     "category": "Executive Lifestyle",
     "readingTime": "4 min read",
     "heroMetrics": [
       {
-        "label": "Active Weeknight Kitchen Time",
-        "value": "≤ 18 mins"
+        "label": "Days planned at once",
+        "value": "7"
       },
       {
-        "label": "Weekly Planning Time",
-        "value": "90 seconds"
+        "label": "Cooking time you choose",
+        "value": "15 min to no limit"
       },
       {
-        "label": "Daily Barcodes Scanned",
+        "label": "Barcodes to scan",
         "value": "0"
       }
     ],
@@ -63,7 +63,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Upfront Mathematical Constraint Solving",
-        "description": "Repast models your entire week upfront. Your net carbs are locked sub-20g, your protein floor is secured, and your dinners are resolved before Monday morning starts."
+        "description": "Ketoplate plans your whole week upfront. Every day is under your carb cap, protein is set from your body weight, and dinners are decided before Monday starts."
       },
       {
         "title": "Aisle-by-Aisle Grocery Efficiency",
@@ -95,55 +95,55 @@ export const useCases: UseCase[] = [
         "heading": "Eliminating the Cognitive Overhead of Dinner",
         "body": [
           "Knowledge workers suffer from decision fatigue. Every choice made during the workday depletes executive function. When 7:00 PM arrives, asking 'What fits my macros tonight?' is a recipe for ordering high-carb Thai delivery.",
-          "Repast replaces daily decisions with an automated system. On Sunday evening, the constraint solver evaluates your week, balances cook sessions against leftover carryover, and generates a verified plan.",
+          "Ketoplate replaces daily decisions with a plan. Answer a few questions once and it builds the week: meals sized to your calories, leftovers planned in, and one shopping list.",
           "During the week, you simply execute what is on your screen. You do not weigh, scan, or guess."
         ],
-        "pullquote": "Stop making dinner another executive decision. Automate your week in 90 seconds on Sunday."
+        "pullquote": "Stop making dinner another executive decision. Plan the week once, then just cook."
       },
       {
         "heading": "The Multi-Portion Batching Engine",
         "body": [
           "Browning two pounds of ground beef takes the exact same 12 minutes as browning one pound. Roasting four chicken thighs takes the exact same 30 minutes as roasting two.",
-          "Repast leverages this kitchen economy: it plans 2–3 active cook nights that yield 4–6 dinner and lunch portions, cutting your total weekly cooking time by 45% while keeping food fresh and delicious."
+          "Ketoplate plans leftovers in, so some nights you cook once and eat twice, and the shopping list counts each cook only once."
         ]
       }
     ],
     "faq": [
       {
         "question": "Can I adjust prep time ceilings if I have late meetings?",
-        "answer": "Yes. You can set an unyielding 20-minute active prep time ceiling in Repast, which restricts recipe selections to rapid stovetop sears and zero-cook carryover lunches."
+        "answer": "Yes. Choose a cooking time of 15 or 20 minutes in Ketoplate and it only plans recipes whose total time, prep plus cooking, fits inside it."
       },
       {
         "question": "What if I travel mid-week for business?",
-        "answer": "Repast allows you to toggle off specific days (e.g., Wednesday through Friday dinner), recalculating grocery quantities so you buy zero perishable groceries that would spoil while you are away."
+        "answer": "Ketoplate plans seven days at a time. If you'll be away for part of the week, swap or skip those meals and buy only what you need from the list."
       }
     ],
     "cta": {
       "eyebrow": "EXECUTIVE PRODUCTIVITY",
       "title": "Automate your weeknight keto meals on iPhone.",
-      "description": "Repast designs your entire week of sub-20g net carb meals in 90 seconds, freeing you from daily kitchen decisions and tedious food logging.",
+      "description": "Ketoplate plans your week of keto meals under 20g net carbs a day, so there are no daily kitchen decisions and no food diary to keep.",
       "buttonText": "Plan executive keto on iPhone"
     }
   },
   {
     "slug": "glp1-patients",
-    "title": "Repast for GLP-1 Patients: Protecting Muscle Mass on Semaglutide & Tirzepatide",
+    "title": "Ketoplate for GLP-1 Patients: Protecting Muscle Mass on Semaglutide & Tirzepatide",
     "targetAudience": "Individuals taking Ozempic, Wegovy, Mounjaro, or Zepbound who pair medication with keto",
-    "subtitle": "The nutritional arithmetic of securing an unyielding 1.8g/kg protein floor when appetite suppression destroys your hunger signals.",
+    "subtitle": "When appetite is low, protein is easy to miss. Ketoplate plans to 1.8g of protein per kg of body weight on keto, so smaller meals still count.",
     "category": "Metabolic Pharmacology",
     "readingTime": "8 min read",
     "heroMetrics": [
       {
-        "label": "Target Protein Floor",
-        "value": "1.8g/kg LBM"
+        "label": "Protein target on keto",
+        "value": "1.8g per kg"
       },
       {
-        "label": "Leucine Trigger Target",
-        "value": "≥ 3.0g / meal"
+        "label": "Meals a day",
+        "value": "2, 3 or 3 + 2 snacks"
       },
       {
-        "label": "Daily Net Carb Guarantee",
-        "value": "≤ 20g"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       }
     ],
     "painPoints": [
@@ -159,11 +159,11 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Protein-First Constraint Modeling",
-        "description": "Repast inverts traditional keto planning by locking in your 1.8g/kg protein floor first, using dietary fats strictly as an adjustable lever to hit caloric targets without volume bloat."
+        "description": "Ketoplate sets protein first, at 1.8g per kilogram of body weight on keto, then fills the rest of your calories, with every day under your carb cap."
       },
       {
         "title": "Leucine-Threshold Meal Anchoring",
-        "description": "Rather than ineffective 10g protein grazing, Repast structures two dense meals delivering 35g+ bioavailable protein to breach the 3g leucine threshold and ignite muscle protein synthesis."
+        "description": "Ketoplate shows the protein in every meal and every day against your target, so you can see that it's covered even when your appetite is small."
       }
     ],
     "sampleMealPlan": [
@@ -201,54 +201,54 @@ export const useCases: UseCase[] = [
         "body": [
           "Muscle Protein Synthesis (MPS) is an all-or-nothing intracellular switch governed by mTORC1. To trigger MPS in human skeletal tissue, circulating levels of the essential branched-chain amino acid leucine must reach approximately 2.5g to 3.0g within a 90-minute postprandial window.",
           "A patient who grazes on four 10-gram protein snacks throughout the day never hits this threshold. MPS remains dormant while whole-body protein breakdown continues.",
-          "Repast concentrates your daily protein into two structured meals providing at least 35g of complete protein each, ensuring MPS is fully ignited twice daily even in a severe caloric deficit."
+          "If appetite is low, choose two or three meals a day in Ketoplate and your protein target is planned across those meals, with the amount shown on each one."
         ]
       },
       {
         "heading": "Inverting the Macro Sequence for Low Hunger",
         "body": [
           "Because GLP-1 slows stomach emptying, bulky high-fat meals cause severe discomfort and sulfur burps.",
-          "Repast organizes your plate in a strict physiological hierarchy: consume the lean animal protein first, non-starchy vegetables second, and dietary fats only as necessary to meet basic energy targets.",
+          "A useful habit when appetite is small: eat the protein on your plate first, vegetables second, and the fats last.",
           "This guarantees that even if early fullness strikes mid-meal, 100% of your critical amino acid floor has already been ingested."
         ]
       }
     ],
     "faq": [
       {
-        "question": "How does Repast calculate my specific protein floor on GLP-1?",
-        "answer": "Repast utilizes your target lean body mass (LBM) rather than total scale weight, enforcing a minimum of 1.6g to 2.2g of protein per kilogram of LBM to protect skeletal muscle."
+        "question": "How does Ketoplate set my protein target?",
+        "answer": "Ketoplate sets protein from your body weight: 1.8g per kilogram on keto. It is a planning tool, so if you take a GLP-1 medicine, agree your protein target with your doctor or dietitian."
       },
       {
-        "question": "Can I use Repast if I suffer from GLP-1 medication nausea?",
-        "answer": "Yes. Repast includes low-volume, easily digestible protein templates (such as cold poached poultry, flaked white fish, and egg white scrambles) that bypass nausea-inducing heavy cooking fats."
+        "question": "Can I use Ketoplate if GLP-1 medicine makes me nauseous?",
+        "answer": "You can choose two meals a day and leave out foods you can't face, and Ask Avo can suggest lighter swaps for a recipe. If nausea is persistent, speak to your prescriber."
       }
     ],
     "cta": {
       "eyebrow": "LEAN MASS PRESERVATION",
       "title": "Protect your skeletal muscle while taking GLP-1s.",
-      "description": "Repast locks in an unyielding 1.8g/kg protein floor on your iPhone before calculating single-digit net carbs, keeping your metabolic rate high.",
+      "description": "Ketoplate sets protein at 1.8g per kilogram of body weight on keto and plans every day under your carb cap.",
       "buttonText": "Protect muscle on iPhone"
     }
   },
   {
     "slug": "type-2-diabetes-prediabetes",
-    "title": "Repast for Blood Sugar Management: Sub-20g Net Carbs for Glycemic Control",
+    "title": "Ketoplate for Type 2 Diabetes & Prediabetes: Planning Low-Carb Weeks With Your Doctor",
     "targetAudience": "Adults managing type 2 diabetes, prediabetes, or severe metabolic insulin resistance",
-    "subtitle": "Deterministic carbohydrate budgeting that keeps postprandial glucose excursions flat and eliminates reactive hypoglycemia.",
+    "subtitle": "A carb cap that every planned day stays under, so the eating plan you agree with your care team is easy to follow at home.",
     "category": "Clinical Metabolic Health",
     "readingTime": "8 min read",
     "heroMetrics": [
       {
-        "label": "Target Net Carb Ceiling",
-        "value": "≤ 18g / day"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       },
       {
-        "label": "Postprandial Glycemic Rise",
-        "value": "< 15 mg/dL"
+        "label": "Carbs shown for",
+        "value": "Every meal"
       },
       {
-        "label": "Hidden Polyols & Starches",
-        "value": "0g Allowed"
+        "label": "Recipes",
+        "value": "150+ keto"
       }
     ],
     "painPoints": [
@@ -264,11 +264,11 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Hard Mathematical Carb Ceilings",
-        "description": "Repast holds your daily net carbs strictly under 18g across verified single-ingredient foods, preventing portal glucose surges from ever challenging pancreatic beta cells."
+        "description": "Ketoplate plans every day under 20g net carbs, with the carbs in each meal shown, so you know what you're eating before you eat it."
       },
       {
         "title": "Zero-Tolerance Sweetener Filtering",
-        "description": "Repast excludes high-glycemic sugar alcohols and deceptive maltodextrin additives, ensuring every recipe delivers true glycemic stability verified by continuous glucose monitors."
+        "description": "Ketoplate's recipes are built from whole ingredients rather than packaged 'keto' products, and their net carbs are worked out from those ingredients."
       }
     ],
     "sampleMealPlan": [
@@ -306,53 +306,53 @@ export const useCases: UseCase[] = [
         "body": [
           "Conventional diabetic dietary guidelines often recommend '45 to 60 grams of healthy carbs per meal.' For an individual with severe insulin resistance, this represents 180 grams of glucose that their body cannot dispose of efficiently.",
           "The patient is forced to inject escalating doses of insulin to force glucose into already hyper-saturated liver and fat cells, driving non-alcoholic fatty liver disease and weight gain.",
-          "Repast adopts the carbohydrate restriction model: by capping daily net carbs at 18 grams, the total daily glycemic challenge is smaller than a single slice of whole-wheat bread."
+          "Ketoplate takes the carbohydrate-restriction approach: by default it plans every day under 20g of net carbs."
         ]
       },
       {
         "heading": "Eliminating Hidden Excipient Spikes",
         "body": [
           "Commercial low-sugar foods routinely cut corners using maltitol (GI: 35–52) and corn maltodextrin (GI: 110). On a continuous glucose monitor (CGM), these chemicals produce glycemic curves indistinguishable from pure table sugar.",
-          "Repast relies exclusively on whole, unadulterated proteins, leafy greens, brassica vegetables, and pure fats that produce flat, steady glucose responses under 95 mg/dL."
+          "Ketoplate's recipes lean on proteins, leafy greens, other non-starchy vegetables and natural fats."
         ]
       }
     ],
     "faq": [
       {
-        "question": "Should I consult my endocrinologist before starting Repast?",
+        "question": "Should I consult my endocrinologist before starting Ketoplate?",
         "answer": "Yes. Because restricting net carbs below 20g rapidly lowers blood sugar, medications such as insulin and sulfonylureas often require prompt clinical de-escalation to prevent hypoglycemia."
       },
       {
-        "question": "How does Repast handle the Dawn Phenomenon?",
-        "answer": "Repast designs evening dinners with moderate protein and healthy fats that prevent nocturnal hypoglycemia while minimizing excessive morning cortisol-driven gluconeogenesis."
+        "question": "How does Ketoplate handle the Dawn Phenomenon?",
+        "answer": "Ketoplate plans every meal, dinner included, under your day's carb cap. The dawn phenomenon varies from person to person, so ask your doctor how to read your morning numbers."
       }
     ],
     "cta": {
       "eyebrow": "GLYCEMIC STABILITY",
       "title": "Stabilize your blood glucose with precision meal planning.",
-      "description": "Repast plans whole-food keto meals that eliminate glycemic spikes, hold carbs strictly sub-20g, and keep blood sugar flat on your iPhone.",
+      "description": "Ketoplate plans whole-food keto meals with every day under 20g net carbs, on your iPhone. If you take medicine for diabetes, check with your doctor first.",
       "buttonText": "Plan glycemic stability on iPhone"
     }
   },
   {
     "slug": "endurance-athletes",
-    "title": "Repast for Endurance Athletes: Zone 2 Fat Adaptation & Glycogen Sparing",
+    "title": "Ketoplate for Endurance Athletes: Keto Meals Around Long Training Weeks",
     "targetAudience": "Marathon runners, ultra-distance trail runners, cyclists, and Ironman triathletes",
-    "subtitle": "Unlocking peak fat oxidation rates exceeding 1.5g/min to eliminate mid-race bonking and reduce reliance on sugary energy gels.",
+    "subtitle": "If you train on keto, the hard part is eating enough. A planned week with real portions keeps food from becoming another training variable.",
     "category": "Athletic Performance",
     "readingTime": "8 min read",
     "heroMetrics": [
       {
-        "label": "Peak Fat Oxidation",
-        "value": "> 1.5g / min"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       },
       {
-        "label": "Daily Sodium Target",
-        "value": "5,000–7,000mg"
+        "label": "Activity levels",
+        "value": "4"
       },
       {
-        "label": "Race-Day Bonk Risk",
-        "value": "0%"
+        "label": "Electrolytes shown",
+        "value": "Na \u00b7 K \u00b7 Mg"
       }
     ],
     "painPoints": [
@@ -368,11 +368,11 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Metabolic Fat-Adaptation Protocols",
-        "description": "Repast structures daily macros to upregulate mitochondrial CPT-1 enzymes, shifting your aerobic crossover point so you cruise at race pace fueled by body fat."
+        "description": "Ketoplate plans keto meals sized to your activity level, with every day under your carb cap, so your training sits on a steady keto base."
       },
       {
         "title": "Precision Mineral & Plasma Support",
-        "description": "Athletes lose up to 2,000mg of sodium per hour of heavy sweat. Repast ensures your daily meals deliver the 5,000mg electrolyte floor required to prevent plasma volume collapse."
+        "description": "Athletes can lose a lot of sodium in heavy sweat. Ketoplate shows the sodium, potassium and magnesium in your planned meals during your first weeks, so you can see what to add on training days."
       }
     ],
     "sampleMealPlan": [
@@ -410,7 +410,7 @@ export const useCases: UseCase[] = [
         "body": [
           "In the FASTER trial led by Dr. Jeff Volek, keto-adapted elite endurance runners demonstrated peak fat oxidation rates averaging 1.54 grams per minute — more than double the rate of high-carb athletes (0.67 g/min).",
           "This adaptation is driven by the upregulation of Carnitine Palmitoyltransferase-1 (CPT-1), the enzymatic shuttle that pulls long-chain fatty acids into mitochondria for beta-oxidation.",
-          "Repast structures your meals with optimal ratios of saturated and monounsaturated fatty acids to maximize mitochondrial respiration in slow-twitch Type I muscle fibers."
+          "Ketoplate shows protein, fat and carbs for every meal, so you can see where your fat comes from."
         ]
       },
       {
@@ -418,7 +418,7 @@ export const useCases: UseCase[] = [
         "body": [
           "The number one reason endurance athletes fail on keto is not lack of carbohydrates; it is sodium deficiency. Low baseline insulin accelerates renal sodium clearance.",
           "When you add 90 minutes of Zone 2 running in warm weather, blood plasma volume shrinks rapidly, resulting in elevated heart rate and heavy legs.",
-          "Repast plans sodium-dense whole foods and mineral anchors that keep your vascular volume fully pressurized for training."
+          "On heavy training days, add salt or broth on top of the plan; Ketoplate's electrolytes card shows what your planned meals already provide."
         ]
       }
     ],
@@ -429,35 +429,35 @@ export const useCases: UseCase[] = [
       },
       {
         "question": "Can I use Targeted Keto (TKD) for high-intensity intervals?",
-        "answer": "Yes. Repast supports Targeted Ketogenic protocols, allowing 15–25g of pure dextrose 30 minutes prior to VO2 max track intervals without disrupting resting ketosis."
+        "answer": "Ketoplate plans every day under your carb cap and doesn't plan pre-workout carbs. If you follow a targeted keto approach, add those carbs around training yourself and keep in mind the app won't count them unless you log them."
       }
     ],
     "cta": {
       "eyebrow": "ENDURANCE NUTRITION",
       "title": "Fuel endurance training on iPhone without bonking.",
-      "description": "Repast designs high-fat, electrolyte-calibrated meal plans that double fat oxidation rates and support heavy training volume.",
+      "description": "Ketoplate plans keto meals sized to your activity level, with every day under your carb cap, to support steady training.",
       "buttonText": "Plan athletic keto on iPhone"
     }
   },
   {
     "slug": "strength-training-bodybuilders",
-    "title": "Repast for Strength Training: Hitting the 1.8g/kg Leucine Threshold on Keto",
+    "title": "Ketoplate for Strength Training: Enough Protein on Keto",
     "targetAudience": "Powerlifters, bodybuilders, and heavy resistance trainees building muscle on low-carb",
-    "subtitle": "Maximal myofibrillar hypertrophy without carbohydrate bloat by anchoring meals around complete amino acid profiles.",
+    "subtitle": "Choose Build muscle at setup and Ketoplate plans more protein and a small calorie surplus, while every day stays under your carb cap.",
     "category": "Hypertrophy & Strength",
     "readingTime": "8 min read",
     "heroMetrics": [
       {
-        "label": "Target Protein Floor",
-        "value": "1.8–2.2g/kg LBM"
+        "label": "Protein target on keto",
+        "value": "1.8g per kg"
       },
       {
-        "label": "Leucine Pulses",
-        "value": "2–3x Daily"
+        "label": "Goals",
+        "value": "Lose \u00b7 Maintain \u00b7 Build"
       },
       {
-        "label": "Lean Muscle Retention",
-        "value": "100%"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       }
     ],
     "painPoints": [
@@ -473,7 +473,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Unyielding 1.8g/kg Protein Floors",
-        "description": "Repast sets an aggressive, non-negotiable protein floor based on your target lean mass, ensuring every gram of muscle tissue is protected during heavy lifting blocks."
+        "description": "Ketoplate sets protein first, from your body weight, and the 'Build muscle' goal adds a small calorie surplus."
       },
       {
         "title": "Leucine-Optimized Recipe Selection",
@@ -515,14 +515,14 @@ export const useCases: UseCase[] = [
         "body": [
           "To stimulate Muscle Protein Synthesis (MPS), a lifter must deliver at least 2.7g to 3.2g of leucine per meal. High-quality animal proteins (beef, eggs, poultry, wild fish) contain 8% to 10% leucine by weight.",
           "Eating 40 grams of beef delivers approximately 3.6g of leucine, triggering intracellular mTORC1 phosphorylation and initiating translation initiation factors for protein synthesis.",
-          "Repast guarantees that every anchor meal crosses this biological threshold, turning your meals into potent anabolic drivers."
+          "Ketoplate shows the protein in every meal, so you can see each one pulls its weight."
         ]
       },
       {
         "heading": "Intracellular Hydration and Glycogen Recovery",
         "body": [
           "Keto athletes frequently confuse glycogen depletion with intracellular water loss. Without adequate sodium and potassium, muscles look flat and intra-set pump is diminished.",
-          "Repast combines adequate sodium (5,000mg) with potassium-rich whole foods to maximize cell swelling and intramuscular turgor, ensuring heavy squats and bench presses feel explosive."
+          "Salt matters more on keto, and more again when you train. Ketoplate's electrolytes card shows the sodium and potassium in your planned meals, so you can see what to add."
         ]
       }
     ],
@@ -532,36 +532,36 @@ export const useCases: UseCase[] = [
         "answer": "Yes. Resistance training provides the mechanical tension signal for hypertrophy, and dietary protein provides the amino acids. Carbs are not chemically required for muscle protein synthesis."
       },
       {
-        "question": "Does Repast support calorie surpluses for bulking?",
-        "answer": "Yes. You can configure Repast for maintenance, moderate caloric surplus (+250 kcal), or aggressive cutting (-500 kcal) while keeping your protein floor locked."
+        "question": "Does Ketoplate support eating in a surplus?",
+        "answer": "Yes. Choose 'Lose weight', 'Stay where I am' or 'Build muscle'. Build muscle adds protein and a small calorie surplus; every goal keeps the days under your carb cap."
       }
     ],
     "cta": {
       "eyebrow": "STRENGTH & HYPERTROPHY",
       "title": "Hit your physiological protein floor on iPhone.",
-      "description": "Repast designs high-protein keto meal plans that cross the 3g leucine threshold every single meal while keeping net carbs sub-20g.",
+      "description": "Ketoplate plans keto meals with protein set from your body weight and every day under 20g net carbs.",
       "buttonText": "Plan lifting macros on iPhone"
     }
   },
   {
     "slug": "couples-mixed-diet-households",
-    "title": "Repast for Couples & Families: Multi-Portion Batching When Only One Person Is Keto",
+    "title": "Ketoplate for Couples & Families: Multi-Portion Batching When Only One Person Is Keto",
     "targetAudience": "Couples and families where one partner eats low-carb and others eat standard diets",
-    "subtitle": "How modular base-protein meal planning lets you cook one dinner for the entire household without cooking separate meals.",
+    "subtitle": "Set your household size and the shopping list scales to it, so one keto dinner can feed the whole table.",
     "category": "Household Economics",
     "readingTime": "4 min read",
     "heroMetrics": [
       {
-        "label": "Separate Dinners Cooked",
-        "value": "0"
+        "label": "Shopping list scales to",
+        "value": "1\u20138 people"
       },
       {
-        "label": "Extra Kitchen Minutes",
-        "value": "0 mins"
+        "label": "Shopping lists a week",
+        "value": "1"
       },
       {
-        "label": "Shared Grocery Alignment",
-        "value": "92%"
+        "label": "Your targets",
+        "value": "Yours alone"
       }
     ],
     "painPoints": [
@@ -577,11 +577,11 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Modular Base-Protein Architecture",
-        "description": "Repast builds dinners around a universal, delicious whole-food protein and vegetable core (e.g. Herb-Roasted Chicken & Asparagus) that non-keto partners can pair with rice or potatoes."
+        "description": "Ketoplate's dinners are real food, like roast chicken with vegetables, that a non-keto partner can happily eat, with a side of rice or potatoes if they want."
       },
       {
         "title": "Multi-Portion Scalability",
-        "description": "Toggle portion counts between 2, 3, or 4 servings with one tap. Repast automatically scales recipe weights and shopping list pack sizes without altering macro balances."
+        "description": "Tell Ketoplate how many people you cook for (1 to 8) and the shopping list scales to match. Your own calorie and macro targets stay yours alone."
       }
     ],
     "sampleMealPlan": [
@@ -609,7 +609,7 @@ export const useCases: UseCase[] = [
         "heading": "The Modular Plate Philosophy",
         "body": [
           "The fastest way to fail a dietary lifestyle is creating friction with the people you live with. If adopting keto means telling your partner they can never eat pasta again, or cooking two separate meals every night, the diet will not survive past month two.",
-          "The solution is modular meal architecture: every human being eats protein and green vegetables. Repast designs meals where the core center of the plate — the braised beef, the roast poultry, the sautéed greens — is universally enjoyed by everyone.",
+          "The practical solution is meals everyone eats: protein and vegetables. Ketoplate's dinners are built around dishes like braised beef, roast chicken and sautéed greens that a whole table can share.",
           "Carbohydrates become an optional satellite side: your partner boils a pot of pasta or bakes potatoes, while your plate remains strictly sub-5g net carbs. One stove, one cook session, zero friction."
         ],
         "pullquote": "Cook one universal meal. Make carbohydrates a modular side dish for non-keto family members."
@@ -618,46 +618,46 @@ export const useCases: UseCase[] = [
         "heading": "Consolidating the Household Grocery Receipt",
         "body": [
           "By aligning 90% of your grocery cart around shared staple ingredients — eggs, chicken, beef, butter, olive oil, greens — your household shopping list remains compact and economical.",
-          "Repast organizes your ingredients by grocery aisle so you never have to navigate specialty health food aisles to feed your family well."
+          "Ketoplate sorts your ingredients by supermarket aisle, so the weekly shop is one ordinary trip."
         ]
       }
     ],
     "faq": [
       {
-        "question": "Can Repast scale ingredient amounts for 2 or 4 people?",
-        "answer": "Yes. You can set individual recipe serving counts to 2, 3, or 4 portions. Repast automatically calculates exact ingredient gram weights and grocery pack requirements."
+        "question": "Can Ketoplate scale the shopping for 2 or 4 people?",
+        "answer": "Yes. Set how many people you cook for, from 1 to 8, and Ketoplate scales the shopping list. Recipe portions and your macro targets stay sized for you."
       },
       {
         "question": "How do we handle shared leftovers?",
-        "answer": "Repast assigns carryover portions to specific days, allowing you to pack one portion for your work lunch and leave another for your partner at home."
+        "answer": "Ketoplate plans leftovers in, so a dinner you cook once comes back later in the week; how you share or pack those portions is up to you."
       }
     ],
     "cta": {
       "eyebrow": "FAMILY MEAL PLANNING",
       "title": "Cook one dinner for the entire household on iPhone.",
-      "description": "Repast creates modular, whole-food keto meals that satisfy your strict carb limits while feeding your non-keto partner with zero extra cooking.",
+      "description": "Ketoplate plans whole-food keto meals for you, and the shopping list scales for everyone you cook for.",
       "buttonText": "Plan family keto on iPhone"
     }
   },
   {
     "slug": "budget-conscious-dieters",
-    "title": "Repast for Budget-Conscious Dieters: Under $60/Week Whole-Food Keto",
+    "title": "Ketoplate for Budget-Conscious Dieters: Whole-Food Keto Without Waste",
     "targetAudience": "Students, thrifty meal planners, and dieters seeking maximum protein per grocery dollar",
-    "subtitle": "The unit economics of low-cost keto: buying bulk whole proteins and eliminating the $1,800/year crisper graveyard.",
+    "subtitle": "One list for the whole week, grouped by aisle, plus leftovers you can plan on, so less of what you buy goes in the bin.",
     "category": "Household Economics",
     "readingTime": "5 min read",
     "heroMetrics": [
       {
-        "label": "Weekly Grocery Target",
-        "value": "≤ $58 / person"
+        "label": "Shopping lists a week",
+        "value": "1"
       },
       {
-        "label": "Cost per 30g Protein",
-        "value": "$0.95"
+        "label": "Aisles on the list",
+        "value": "7"
       },
       {
-        "label": "Crisper Produce Waste",
-        "value": "$0.00"
+        "label": "Leftovers",
+        "value": "Planned in"
       }
     ],
     "painPoints": [
@@ -673,7 +673,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Unit-Cost Protein Optimization",
-        "description": "Repast builds weekly templates around the most affordable, highly bioavailable protein sources: bulk eggs, chicken drumsticks, canned wild fish, and ground beef."
+        "description": "Ketoplate's recipes are built from ordinary supermarket ingredients like eggs, chicken thighs, canned fish and ground beef, not specialty products."
       },
       {
         "title": "Shared Combinatorial Ingredient Schedules",
@@ -714,7 +714,7 @@ export const useCases: UseCase[] = [
         "heading": "Eliminating Food Waste Returns $1,800 a Year",
         "body": [
           "The average American household discards 31% of purchased food. When people shop without an exact combinatorial plan, they buy ingredients that sit forgotten in the crisper drawer.",
-          "Repast solves this by sharing ingredients: a single head of green cabbage is split between Monday's roasted wedges and Wednesday's beef stir-fry. Zero food is thrown away, instantly saving $150 a month."
+          "Ketoplate helps by planning leftovers in and putting the whole week on one list, rounded to the packs you'll buy, so less ends up in the bin."
         ]
       }
     ],
@@ -724,36 +724,36 @@ export const useCases: UseCase[] = [
         "answer": "Yes. Use the 'Clean 15' guidelines: conventional eggs, butter, and cabbage have minimal pesticide residues, allowing you to allocate budget toward higher-priority proteins."
       },
       {
-        "question": "Does Repast generate a shopping list that groups items by store section?",
-        "answer": "Yes. Repast consolidates every recipe into an aisle-by-aisle shopping list, showing exact unit quantities so you never overbuy perishable goods."
+        "question": "Does Ketoplate generate a shopping list that groups items by store section?",
+        "answer": "Yes. Ketoplate puts every recipe into one shopping list sorted by aisle and rounded to the packs you'll buy, and you can share it."
       }
     ],
     "cta": {
       "eyebrow": "THRIFTY MEAL PLANNING",
       "title": "Cut your low-carb grocery bill in half on iPhone.",
-      "description": "Repast creates affordable, whole-food keto meal plans with zero wasted ingredients and an aisle-by-aisle shopping list on your iPhone.",
+      "description": "Ketoplate plans whole-food keto meals and gives you one aisle-by-aisle shopping list on your iPhone.",
       "buttonText": "Plan budget keto on iPhone"
     }
   },
   {
     "slug": "adhd-decision-fatigue",
-    "title": "Repast for ADHD & Executive Dysfunction: Removing Daily Kitchen Decision Fatigue",
+    "title": "Ketoplate for ADHD & Executive Dysfunction: Removing Daily Kitchen Decision Fatigue",
     "targetAudience": "Neurodivergent adults, individuals with ADHD, and anyone overwhelmed by meal prep steps",
-    "subtitle": "Single-decision meal planning that eliminates the 6:30 PM kitchen panic and removes multi-step cooking anxiety.",
+    "subtitle": "The week is decided once. Each evening there is one recipe, already chosen, with steps you can follow one at a time.",
     "category": "Cognitive Lifestyle",
     "readingTime": "3 min read",
     "heroMetrics": [
       {
-        "label": "Daily Kitchen Decisions",
-        "value": "1"
+        "label": "Days planned at once",
+        "value": "7"
       },
       {
-        "label": "Prep Steps per Recipe",
-        "value": "≤ 4 steps"
+        "label": "Cook mode",
+        "value": "One step at a time"
       },
       {
-        "label": "Orphaned Fridge Items",
-        "value": "0"
+        "label": "Food diary to keep",
+        "value": "None"
       }
     ],
     "painPoints": [
@@ -769,7 +769,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Single-Decision Weekly Generation",
-        "description": "You press one button on Sunday. Repast solves your entire week, locks in your macros, and gives you a linear instruction sequence for every day."
+        "description": "Answer the questions once and Ketoplate builds the whole week, with each recipe in cook mode as one step at a time."
       },
       {
         "title": "Ultra-Short 4-Step Recipes",
@@ -801,7 +801,7 @@ export const useCases: UseCase[] = [
         "heading": "Engineering the Kitchen for Low Executive Function",
         "body": [
           "For individuals with ADHD, hunger is often ignored until it becomes an urgent crisis. When blood sugar drops, the cognitive capacity to plan a complex low-carb dinner vanishes, leading to fast-food binges.",
-          "Repast acts as an external executive function engine. It removes the need to invent meals every day. You check the app, look at the single protein scheduled for today, and follow three direct steps.",
+          "Ketoplate takes the deciding away. Open the app, see what's next today, and follow the recipe one step at a time.",
           "By limiting active cookware to a single sheet pan or cast-iron skillet, cleanup friction is minimized, preventing dirty pans from piling up in the sink for days."
         ],
         "pullquote": "Remove the micro-decisions. One tap plans your week; four steps make your dinner."
@@ -810,35 +810,35 @@ export const useCases: UseCase[] = [
     "faq": [
       {
         "question": "Can I repeat the same 3 favorite meals every week?",
-        "answer": "Yes. Repast allows you to favorite recipes and lock them into specific recurring days, giving you the comfort of predictable routine."
+        "answer": "Yes. Lock the meals you like so they stay when you rebuild the days ahead, and swap the ones you don't."
       }
     ],
     "cta": {
       "eyebrow": "LOW-FRICTION NUTRITION",
       "title": "End kitchen decision paralysis on iPhone.",
-      "description": "Repast automates your low-carb week in one tap with simple 4-step recipes and zero daily macro tracking.",
+      "description": "Ketoplate plans your keto week for you, with cook mode one step at a time and no macro tracking to do.",
       "buttonText": "Simplify dinner on iPhone"
     }
   },
   {
     "slug": "shift-workers-night-shifts",
-    "title": "Repast for Shift Workers: Erratic Schedules, Night Shifts & Circadian Fasting",
+    "title": "Ketoplate for Shift Workers: Keto on Erratic Schedules & Night Shifts",
     "targetAudience": "Nurses, physicians, paramedics, police officers, and overnight logistics workers",
-    "subtitle": "Circadian meal timing and portable non-refrigerated keto protocols that keep energy stable through 12-hour night rotations.",
+    "subtitle": "Two or three meals a day, make-ahead flags, and leftovers you can carry, planned around the days you actually have.",
     "category": "Occupational Health",
     "readingTime": "4 min read",
     "heroMetrics": [
       {
-        "label": "Portable Meal Slots",
-        "value": "2 per Shift"
+        "label": "Days planned at once",
+        "value": "7"
       },
       {
-        "label": "Mid-Shift Energy Crashes",
-        "value": "0"
+        "label": "Leftovers",
+        "value": "Planned in"
       },
       {
-        "label": "Circadian Alignment",
-        "value": "100%"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       }
     ],
     "painPoints": [
@@ -854,11 +854,11 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Portable Grab-and-Go Shift Slots",
-        "description": "Repast prioritizes leak-proof, cold-pack meals that can be eaten in 8 minutes between patient calls without requiring microwave heating."
+        "description": "Ketoplate plans leftovers in, so some meals are already cooked and ready to pack."
       },
       {
         "title": "Pre-Sleep Light Meal Sequencing",
-        "description": "Repast schedules your heaviest protein meal before your shift begins, keeping the meal preceding your daytime sleep light and easy to digest to protect sleep architecture."
+        "description": "Ketoplate plans your meals for each day; when you eat them around a shift is up to you, and the carbs stay under your cap either way."
       }
     ],
     "sampleMealPlan": [
@@ -895,7 +895,7 @@ export const useCases: UseCase[] = [
         "heading": "Protecting Daytime Sleep Architecture",
         "body": [
           "Eating a large, heavy meal immediately before climbing into bed at 8:00 AM elevates core body temperature and forces gastrointestinal motility, disrupting slow-wave deep sleep.",
-          "Repast schedules your primary caloric bolus 90 minutes before your shift starts, leaving your post-shift morning meal light, warm, and electrolyte-dense so you fall asleep within minutes."
+          "Plan your biggest meal before your shift and keep the one before daytime sleep lighter. Ketoplate doesn't schedule meal times, but you can eat the day's planned meals in whatever order suits your shift."
         ]
       }
     ],
@@ -908,28 +908,28 @@ export const useCases: UseCase[] = [
     "cta": {
       "eyebrow": "SHIFT WORK NUTRITION",
       "title": "Master 12-hour shifts on iPhone with zero brain fog.",
-      "description": "Repast designs portable, zero-carb shift meals that eliminate 3 AM vending machine crashes and protect daytime sleep on iPhone.",
+      "description": "Ketoplate plans keto meals you can cook ahead and carry, with every day under your carb cap, on your iPhone.",
       "buttonText": "Plan shift keto on iPhone"
     }
   },
   {
     "slug": "keto-beginners",
-    "title": "Repast for Keto Beginners: Overcoming the 3-Week Stall Without Food Diaries",
+    "title": "Ketoplate for Keto Beginners: Your First Weeks Without a Food Diary",
     "targetAudience": "First-time keto dieters terrified of carb math, the keto flu, and tracking friction",
-    "subtitle": "A foolproof, constraint-based roadmap through your first 30 days of ketosis with zero barcode scanning.",
+    "subtitle": "New to keto? Avo asks a few questions, then plans a week under 20g net carbs a day. No barcode scanning, no carb math.",
     "category": "Beginner Foundations",
     "readingTime": "3 min read",
     "heroMetrics": [
       {
-        "label": "First-Week Flu Rate",
-        "value": "0%"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       },
       {
-        "label": "Upfront Plan Accuracy",
-        "value": "100%"
+        "label": "Net carb math to do",
+        "value": "None"
       },
       {
-        "label": "Daily Barcodes Scanned",
+        "label": "Barcodes to scan",
         "value": "0"
       }
     ],
@@ -946,11 +946,11 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Pre-Calculated Verified Recipes",
-        "description": "Every recipe in Repast has already had its net carbs verified against USDA FoodData Central. You never calculate or subtract a single macro yourself."
+        "description": "Every recipe in Ketoplate has its net carbs worked out from its ingredients, so you never calculate or subtract anything yourself."
       },
       {
         "title": "Built-In Mineral Guidance",
-        "description": "Repast schedules natural sodium, potassium, and magnesium into your weekly meals, completely preventing keto flu before it starts."
+        "description": "In your first weeks, Ketoplate shows the sodium, potassium and magnesium in your planned meals, so you can top up and help keep keto flu at bay."
       }
     ],
     "sampleMealPlan": [
@@ -978,7 +978,7 @@ export const useCases: UseCase[] = [
         "heading": "Why Starting Keto with a Food Diary Is a Mistake",
         "body": [
           "Most beginners download a calorie tracker, go to the grocery store, and try to figure out what to eat as they go. By day four, they scan a protein bar that secretly contains maltitol, get kicked out of ketosis, suffer a headache, and give up.",
-          "Repast takes the opposite approach: planning first. You do not log anything after the fact. Repast gives you the complete week of meals, the exact grocery list, and handles the math behind the scenes.",
+          "Ketoplate takes the opposite approach: planning first. You don't log anything after the fact. Ketoplate gives you the week of meals and the shopping list, and handles the carb math.",
           "You simply cook simple, delicious real food and let your body adapt to burning fat."
         ],
         "pullquote": "Do not start keto with a food diary. Start with an upfront plan that guarantees success."
@@ -993,29 +993,29 @@ export const useCases: UseCase[] = [
     "cta": {
       "eyebrow": "BEGINNER ONBOARDING",
       "title": "Start your first 30 days of keto on iPhone.",
-      "description": "Repast handles all the carb math and grocery logistics so you can transition into ketosis smoothly without daily food diaries.",
+      "description": "Ketoplate handles the carb math and the shopping list, so you can start keto without a daily food diary.",
       "buttonText": "Start beginner keto on iPhone"
     }
   },
   {
     "slug": "intermittent-fasters",
-    "title": "Repast for Intermittent Fasting: 16:8 and 18:6 Window Macro Compression",
+    "title": "Ketoplate for Intermittent Fasting: Two Meals a Day Under Your Cap",
     "targetAudience": "Practitioners of 16:8, 18:6, or 20:4 time-restricted eating seeking high-protein density",
-    "subtitle": "Structuring two nutrient-dense meals that hit your 130g protein floor without gastric distress during compressed feeding windows.",
+    "subtitle": "Pick two meals a day and Ketoplate fits your protein and calories into them, with every day still under your carb cap.",
     "category": "Fasting & Longevity",
     "readingTime": "4 min read",
     "heroMetrics": [
       {
-        "label": "Feeding Window Range",
-        "value": "6–8 Hours"
+        "label": "Meals a day",
+        "value": "2, 3 or 3 + 2 snacks"
       },
       {
-        "label": "Daily Protein Floor",
-        "value": "130g Guaranteed"
+        "label": "Protein target on keto",
+        "value": "1.8g per kg"
       },
       {
-        "label": "Midday Energy Drop",
-        "value": "0%"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       }
     ],
     "painPoints": [
@@ -1031,7 +1031,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Biphasic Asymmetric Caloric Budgeting",
-        "description": "Repast divides your daily targets into a 40/60 split: a clean, moderate-fat fast-breaker at 12:00 PM followed by a substantial, nutrient-dense dinner anchor at 6:30 PM."
+        "description": "Choose two meals a day and Ketoplate plans your calories, protein and carbs across those two meals."
       },
       {
         "title": "Leucine-Dense Whole Foods",
@@ -1069,45 +1069,45 @@ export const useCases: UseCase[] = [
         "pullquote": "Fasting while already keto-adapted accelerates cellular autophagy from hour four instead of hour twelve."
       },
       {
-        "heading": "The 40/60 Biphasic Protocol",
+        "heading": "Two Meals: A Lighter First, A Larger Second",
         "body": [
           "Eating 65 grams of protein alongside 50 grams of rich fat at 12:00 PM will send blood rushing to your digestive tract, causing an afternoon energy slump.",
-          "Repast structures Meal 1 as a moderate-fat protein anchor that satisfies hunger without heaviness. Meal 2 at dinner provides the larger caloric allotment and satisfying fats that carry you through the night without late-night cravings."
+          "A common pattern is a moderate first meal to break the fast and a larger dinner. Ketoplate plans two meals a day if you choose it; when you eat them is up to you."
         ]
       }
     ],
     "faq": [
       {
-        "question": "Can I do OMAD (One Meal a Day) with Repast?",
-        "answer": "While Repast supports single-meal templates, we recommend a minimum of two protein anchors daily to optimize muscle protein synthesis and prevent gastric distension."
+        "question": "Can I do OMAD (One Meal a Day) with Ketoplate?",
+        "answer": "Ketoplate plans two or three meals a day (or three plus two snacks). It doesn't plan one-meal days."
       }
     ],
     "cta": {
       "eyebrow": "FASTING PROTOCOLS",
       "title": "Sync your keto meals with your fasting timer on iPhone.",
-      "description": "Repast designs high-protein, compact meals structured specifically for 16:8 and 18:6 eating windows on your iPhone.",
+      "description": "Ketoplate plans two meals a day if you choose it, with every day under your carb cap, on your iPhone.",
       "buttonText": "Plan fasting keto on iPhone"
     }
   },
   {
     "slug": "dairy-free-keto",
-    "title": "Repast for Dairy-Free Keto: Pure Animal & Monounsaturated Plant Lipids",
+    "title": "Ketoplate for Dairy-Free Keto: Keto Without Butter, Cream or Cheese",
     "targetAudience": "Dieters with lactose intolerance, casein sensitivity, or autoimmune inflammation",
-    "subtitle": "Flawless ketogenic meal plans built without cheese, heavy cream, or butter, focusing on clean culinary lipids.",
+    "subtitle": "Leave out dairy at setup and Ketoplate plans without cheese, cream, butter or ghee, cooking with olive, avocado and coconut oil instead.",
     "category": "Allergen & Autoimmune",
     "readingTime": "3 min read",
     "heroMetrics": [
       {
-        "label": "Dairy Derivative Exposure",
-        "value": "0%"
+        "label": "Allergens you can leave out",
+        "value": "10"
       },
       {
-        "label": "Saturated / MUFA Ratio",
-        "value": "50 / 50"
+        "label": "Dairy, ghee included",
+        "value": "Left out on request"
       },
       {
-        "label": "Calcium & Trace Minerals",
-        "value": "100% RDI"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       }
     ],
     "painPoints": [
@@ -1123,7 +1123,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "100% Dairy-Free Exclusion Filter",
-        "description": "Repast completely purges butter, cream, cheese, and casein-based ingredients, relying on beef tallow, duck fat, extra virgin olive oil, avocado oil, and coconut milk."
+        "description": "Leave out dairy and Ketoplate plans no recipe with butter, ghee, cream, cheese or yogurt. Meals cook with olive oil, avocado oil and coconut oil instead."
       },
       {
         "title": "Whole-Food Calcium Sources",
@@ -1156,7 +1156,7 @@ export const useCases: UseCase[] = [
         "body": [
           "For many individuals, dairy is a profound inflammatory trigger. Bovine A1 beta-casein and whey proteins can irritate gut mucosa, drive cystic acne, and trigger sinus congestion.",
           "When people go keto and dramatically increase their cheese intake, they often experience digestive bloat that masks their fat loss.",
-          "Repast builds pure dairy-free meal plans that maintain strict sub-20g net carbs while delivering anti-inflammatory monounsaturated lipids and ancestral animal fats."
+          "Ketoplate builds dairy-free plans that keep every day under 20g net carbs."
         ],
         "pullquote": "You do not need cheese to eat keto. Tallow, duck fat, and extra virgin olive oil are superior culinary lipids."
       }
@@ -1164,35 +1164,35 @@ export const useCases: UseCase[] = [
     "faq": [
       {
         "question": "Is ghee allowed in the dairy-free profile?",
-        "answer": "You can toggle ghee on or off in Repast. While clarified ghee contains zero lactose and minimal casein, Repast can exclude it entirely if you have severe milk allergies."
+        "answer": "Ketoplate treats ghee as dairy, since it's made from butter, so leaving out dairy leaves out ghee too."
       }
     ],
     "cta": {
       "eyebrow": "DAIRY-FREE KETO",
       "title": "Plan dairy-free keto meals effortlessly on iPhone.",
-      "description": "Repast designs delicious, anti-inflammatory keto plans without a single drop of cream, butter, or cheese on your iPhone.",
+      "description": "Ketoplate plans keto meals without cream, butter or cheese when you leave out dairy, on your iPhone.",
       "buttonText": "Plan dairy-free on iPhone"
     }
   },
   {
     "slug": "desk-workers-brain-fog",
-    "title": "Repast for Desk Workers: Eliminating the 2 PM Food Coma & Brain Fog",
+    "title": "Ketoplate for Desk Workers: Keto Lunches That Are Already Decided",
     "targetAudience": "Software developers, writers, remote workers, and analysts sitting at screens all day",
-    "subtitle": "Maintaining steady cognitive stamina and eliminating postprandial sleepiness with zero afternoon glucose crashes.",
+    "subtitle": "Lunch planned with the rest of the week, with make-ahead options you can pack the night before.",
     "category": "Cognitive Performance",
     "readingTime": "3 min read",
     "heroMetrics": [
       {
-        "label": "Afternoon Glucose Drop",
-        "value": "0 mg/dL"
+        "label": "Lunches decided",
+        "value": "All week"
       },
       {
-        "label": "Uninterrupted Focus",
-        "value": "5+ Hours"
+        "label": "Leftovers",
+        "value": "Planned in"
       },
       {
-        "label": "Daily Glycemic Variance",
-        "value": "< 12 mg/dL"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       }
     ],
     "painPoints": [
@@ -1208,7 +1208,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "Zero-Somnolence Lunch Architecture",
-        "description": "Repast plans midday meals with high protein and clean monounsaturated fats that produce zero glycemic excursion, keeping afternoon energy flat and focused."
+        "description": "Ketoplate plans lunches that fit your carb cap and protein target, so the afternoon doesn't start with a carb-heavy meal."
       },
       {
         "title": "Sustained Satiety",
@@ -1241,7 +1241,7 @@ export const useCases: UseCase[] = [
         "body": [
           "The dreaded '2 PM food coma' is not a personal character flaw; it is the direct neurochemical consequence of carbohydrate-induced reactive hypoglycemia and tryptophan shunting.",
           "When you remove high-glycemic starches from your midday meal, your blood glucose curve remains completely horizontal. The brain runs on clean beta-hydroxybutyrate and basal glucose, providing sustained focus without caffeine spikes.",
-          "Repast organizes your workday lunches so you spend zero time thinking about food while getting 5+ hours of uninterrupted deep work accomplished every afternoon."
+          "Ketoplate decides your lunches for the week, so midday food takes no thought."
         ],
         "pullquote": "Eliminate the sandwich crash. Flat blood sugar means five continuous hours of afternoon deep work."
       }
@@ -1249,35 +1249,35 @@ export const useCases: UseCase[] = [
     "faq": [
       {
         "question": "Can I prepare all my workday lunches in advance?",
-        "answer": "Yes. Repast automatically schedules lunch carryover from dinner batch preps, so lunch is already in a container ready to eat when your midday meeting ends."
+        "answer": "Often, yes. Ketoplate plans leftovers in, so some lunches are a second portion of an earlier dinner, ready to pack."
       }
     ],
     "cta": {
       "eyebrow": "COGNITIVE STAMINA",
       "title": "Eliminate afternoon brain fog on iPhone.",
-      "description": "Repast plans midday keto meals that keep your blood glucose flat and your cognitive focus razor-sharp all afternoon on your iPhone.",
+      "description": "Ketoplate plans keto lunches that fit your carb cap and protein target, on your iPhone.",
       "buttonText": "Plan cognitive keto on iPhone"
     }
   },
   {
     "slug": "vegetarian-keto",
-    "title": "Repast for Vegetarian Keto: Sub-25g Net Carbs for Plant-Based Dieters",
+    "title": "Ketoplate for Vegetarian Keto: Under 20g Net Carbs for Vegetarians",
     "targetAudience": "Vegetarians who want the cognitive and metabolic benefits of ketosis without meat",
-    "subtitle": "Overcoming the plant protein carb bottleneck with whole eggs, pasture dairy, hemp hearts, and lupini beans.",
+    "subtitle": "Plant protein usually comes with carbs. Ketoplate builds vegetarian keto weeks from eggs, dairy, tofu, tempeh, halloumi and hemp hearts.",
     "category": "Plant-Based Nutrition",
     "readingTime": "5 min read",
     "heroMetrics": [
       {
-        "label": "Target Daily Net Carbs",
-        "value": "≤ 24g"
+        "label": "Net carb cap, by default",
+        "value": "20g / day"
       },
       {
-        "label": "Complete Plant Proteins",
-        "value": "100% Verified"
+        "label": "Diet rules",
+        "value": "4, vegetarian included"
       },
       {
-        "label": "Ultra-Processed Fake Meats",
-        "value": "0g Allowed"
+        "label": "Recipes",
+        "value": "150+ keto"
       }
     ],
     "painPoints": [
@@ -1293,7 +1293,7 @@ export const useCases: UseCase[] = [
     "theRepastSolution": [
       {
         "title": "High-Bioavailability Vegetarian Anchors",
-        "description": "Repast anchors vegetarian keto plans around pasture-raised eggs, aged hard cheeses, Greek yogurt, hemp seeds, and lupini flour, hitting 100g+ protein under 25g net carbs."
+        "description": "Ketoplate's vegetarian plans lean on eggs, cheese, Greek yogurt, tofu, nuts and seeds, with every day under 20g net carbs."
       },
       {
         "title": "Zero-Fake-Meat Integrity",
@@ -1334,20 +1334,20 @@ export const useCases: UseCase[] = [
         "heading": "Bypassing Ultra-Processed Soy Analogs",
         "body": [
           "Many commercial vegetarian 'keto' products are extruded soy protein isolates bound with methylcellulose and fried in canola oil. These industrial products disrupt gut microbiota and drive systemic inflammation.",
-          "Repast builds vegetarian meal plans entirely out of clean, real whole foods, verifying that every amino acid requirement is met through whole-food biochemistry."
+          "Ketoplate builds vegetarian plans from real whole foods and shows the protein in every meal against your target."
         ]
       }
     ],
     "faq": [
       {
-        "question": "Can I do 100% vegan keto in Repast?",
-        "answer": "Strict vegan keto without eggs or dairy is an over-constrained mathematical problem that forces unhealthily high processed isolate consumption. Repast supports vegetarian (lacto-ovo) keto for optimal nutritional completeness."
+        "question": "Can I do 100% vegan keto in Ketoplate?",
+        "answer": "Ketoplate supports vegetarian keto, with eggs and dairy, but not vegan keto. Without eggs and dairy, too few keto recipes are left to plan a varied week."
       }
     ],
     "cta": {
       "eyebrow": "VEGETARIAN KETO",
       "title": "Master vegetarian low-carb eating on iPhone.",
-      "description": "Repast solves the difficult vegetarian keto macro puzzle, delivering 100g+ of complete protein under 25g net carbs on your iPhone.",
+      "description": "Ketoplate plans vegetarian keto weeks under 20g net carbs, with protein shown against your target, on your iPhone.",
       "buttonText": "Plan vegetarian keto on iPhone"
     }
   }

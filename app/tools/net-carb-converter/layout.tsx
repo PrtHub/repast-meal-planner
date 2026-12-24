@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free True Net Carb & Sugar Alcohol Deception Converter",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
     canonical: "/tools/net-carb-converter",
   },
   openGraph: {
-    title: "Free True Net Carb & Sugar Alcohol Deception Converter — Repast",
+    images: [OG_IMAGE],
+    title: "Free True Net Carb & Sugar Alcohol Deception Converter — Ketoplate",
     description:
       "Unmask deceptive keto food packaging. Compare claimed net carbs against true metabolic impact and polyol glycemic absorption.",
-    url: "https://getrepast.app/tools/net-carb-converter",
+    url: `${SITE.url}/tools/net-carb-converter`,
   },
   twitter: {
     card: "summary_large_image",
@@ -25,9 +27,9 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-    { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
-    { "@type": "ListItem", position: 3, name: "Net Carb Converter", item: "https://getrepast.app/tools/net-carb-converter" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
+    { "@type": "ListItem", position: 3, name: "Net Carb Converter", item: `${SITE.url}/tools/net-carb-converter` },
   ],
 };
 

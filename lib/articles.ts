@@ -76,7 +76,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "LEAN MASS RETENTION",
       "title": "Protect your muscle while taking GLP-1 medications.",
-      "description": "Repast locks in an unyielding 1.8g/kg protein floor on your iPhone before calculating single-digit net carbs, preventing sarcopenic muscle loss.",
+      "description": "Ketoplate sets protein at 1.8g per kilogram of body weight on keto and plans every day under your carb cap, so protein comes first rather than last.",
       "buttonText": "Protect muscle on iPhone"
     }
   },
@@ -119,17 +119,17 @@ export const articles: Article[] = [
           ]
         },
         {
-          "heading": "4. The Upfront Constraint Solver Model (Repast)",
+          "heading": "4. The Upfront Constraint Solver Model (Ketoplate)",
           "body": [
-            "The modern alternative to the food diary is the upfront constraint solver. Rather than logging food after the fact, Repast solves the entire week as an integrated mathematical matrix before you step foot in the grocery store.",
-            "You set your parameters once: 20g net carb ceiling, 130g protein floor, 3 cook sessions per week, and leftover carryover. The algorithm generates an unyielding, verified meal plan where every day adds up to 100% compliance.",
-            "The result is that your daily cognitive overhead drops to zero. You do not log almonds or scan barcodes. You simply cook what was already mathematically resolved, accompanied by an aisle-by-aisle shopping list that guarantees zero wasted food."
+            "The modern alternative to the food diary is planning first. Rather than logging food after the fact, Ketoplate plans the whole week before you set foot in the grocery store, with every day already under your carb cap.",
+            "You answer a few questions once: your carb cap (20g net by default), your goal, what you don't eat, how long you want to cook, and whether you're happy eating leftovers. Ketoplate then plans a week where every day is under the cap before you've bought a thing.",
+            "The result is far less to think about each day. You don't log almonds or scan barcodes. You cook what was already planned, with one shopping list sorted by aisle and rounded to the packs you'll buy."
           ]
         },
         {
           "heading": "5. Final 2026 Rankings & Recommendations",
           "body": [
-            "Rank 1 — Repast (Best Overall for Long-Term Adherence): Best for anyone who wants zero daily logging, automated grocery lists, and 100% on-device privacy.",
+            "Rank 1 — Ketoplate (our app; best for people who'd rather follow a plan than keep a diary): a planned keto week, one shopping list, and no account to make.",
             "Rank 2 — Cronometer (Best for Clinical Micronutrient Tracking): Ideal for biohackers and medical keto patients monitoring trace minerals and serum blood panels.",
             "Rank 3 — Carb Manager (Best Legacy Diary): The best traditional barcode scanner app if you genuinely enjoy manual afternoon food logging.",
             "Rank 4 — Lifesum (Best Aesthetic Interface): Great visual simplicity for casual low-carb eaters who do not require strict sub-20g ketosis.",
@@ -142,7 +142,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "PLANNING VS LOGGING",
       "title": "Stop logging what you ate after the damage is done.",
-      "description": "Repast assembles your entire week of meals upfront within your precise carb ceiling and generates an aisle-by-aisle grocery list in 90 seconds.",
+      "description": "Ketoplate plans your week of keto meals under your carb cap and gives you one shopping list, sorted by aisle.",
       "buttonText": "Try upfront planning on iPhone"
     }
   },
@@ -196,7 +196,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "ZERO-SPIKE INGREDIENTS",
       "title": "Keep hidden glycemic spikes out of your meal plans.",
-      "description": "Repast's curated meal library strictly excludes maltitol, dextrose, and deceptive artificial fillers, guaranteeing true glycemic stability.",
+      "description": "Ketoplate's recipes are built from everyday whole ingredients rather than packaged 'keto' products, with nutrition worked out from each ingredient.",
       "buttonText": "Plan clean keto meals on iPhone"
     }
   },
@@ -244,7 +244,7 @@ export const articles: Article[] = [
           "body": [
             "Standard American Diet (including 3 restaurant visits and daily specialty coffee): $620/month per adult.",
             "Unplanned 'Convenience Keto' (keto packaged snacks, specialty baked goods): $780/month per adult.",
-            "Repast Whole-Food Planned Keto (batch cooking, shared staples, zero snacks): $440/month per adult.",
+            "Planned whole-food keto (batch cooking, shared staples, few snacks): typically the cheapest of the three, because nothing is bought twice and little is thrown away.",
             "Because ketosis stabilizes insulin and suppresses ghrelin, the physiological compulsion to graze disappears. The elimination of afternoon vending machine snacks, Starbucks runs, and late-night delivery orders consistently yields a net positive bank balance."
           ]
         }
@@ -254,7 +254,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "GROCERY BUDGET OPTIMIZER",
       "title": "Cut $180/month from your low-carb grocery bill.",
-      "description": "Repast merges shared pantry staples and plans batch cooking sessions so zero fresh produce or expensive cuts ever spoil in your crisper.",
+      "description": "Ketoplate plans leftovers in and puts the whole week on one list, rounded to the packs you'll buy, so less ends up in the bin.",
       "buttonText": "Optimize grocery budget on iPhone"
     }
   },
@@ -307,7 +307,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "TRUE METABOLIC FLEXIBILITY",
       "title": "Ignite endogenous liver fat oxidation naturally.",
-      "description": "Repast builds whole-food meals that trigger sustained natural ketone synthesis without expensive, unnecessary powder supplements.",
+      "description": "Ketoplate plans whole-food keto meals under your carb cap. No powders or shakes required.",
       "buttonText": "Build natural ketosis on iPhone"
     }
   },
@@ -360,7 +360,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "ZERO-CARB HYDRATION",
       "title": "Maintain flawless cellular electrolyte balance.",
-      "description": "Repast calculates your specific sodium and potassium targets based on exact daily carbohydrate ceilings, preventing lightheadedness.",
+      "description": "Ketoplate shows the sodium, potassium and magnesium in your planned meals against daily targets through your first weeks of keto.",
       "buttonText": "Balance electrolytes on iPhone"
     }
   },
@@ -415,7 +415,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "ENDURANCE METABOLISM",
       "title": "Fuel high-volume endurance training without bonking.",
-      "description": "Repast structures strategic fat and electrolyte ratios that support sustained Zone 2 fatty acid oxidation and rapid athletic recovery.",
+      "description": "Ketoplate plans keto meals sized to your activity level and goal, with every day under your carb cap.",
       "buttonText": "Fuel endurance on iPhone"
     }
   },
@@ -469,7 +469,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "REVERSE DIETING ENGINE",
       "title": "Step up your caloric intake without fat rebound.",
-      "description": "Repast guides your maintenance transition with gradual 50-calorie weekly adjustments, preserving metabolic rate and lean tissue.",
+      "description": "Switch your goal to 'Stay where I am' and Ketoplate re-plans at maintenance calories. After a couple of weeks of weigh-ins it can estimate your real maintenance and offer to use it.",
       "buttonText": "Reverse diet safely on iPhone"
     }
   },
@@ -525,7 +525,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "LIPID ARCHITECTURE",
       "title": "Model precision fatty acid intake for cardiovascular health.",
-      "description": "Repast lets you adjust saturated versus monounsaturated fat ratios effortlessly to balance energy needs and lipid profiles on iPhone.",
+      "description": "Ketoplate shows protein, fat and carbs for every recipe and every day, so you can see where your fat comes from.",
       "buttonText": "Optimize lipid ratios on iPhone"
     }
   },
@@ -569,7 +569,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "PLATEAU BREAKTHROUGH",
       "title": "Break through your three-week weight stall.",
-      "description": "Repast dynamically recalculates your maintenance calories and protein floor to restart steady fat mobilization without crash dieting.",
+      "description": "From your weigh-ins, Ketoplate can estimate your real maintenance calories after a couple of weeks and offer to update your plan, instead of you guessing.",
       "buttonText": "Recalculate macros on iPhone"
     }
   },
@@ -612,7 +612,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "FRICTIONLESS NUTRITION",
       "title": "Eliminate daily food diary logging completely.",
-      "description": "Repast plans your meals upfront so you hit your macro goals automatically without ever typing a barcode or logging a meal again.",
+      "description": "Ketoplate plans your meals upfront, sized to your targets. You tick off what you ate instead of logging it.",
       "buttonText": "Plan upfront on iPhone"
     }
   },
@@ -655,13 +655,13 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "WHOLE-FOOD BATCHING",
       "title": "Replace expensive meal kits with 2-minute planning.",
-      "description": "Repast gives you the automated simplicity of meal kits using fresh supermarket ingredients at a third of the subscription cost.",
+      "description": "Ketoplate gives you the planning of a meal kit with ingredients from your own supermarket: a week of recipes and one shopping list.",
       "buttonText": "Plan weeknight meals on iPhone"
     }
   },
   {
     "slug": "refrigerator-graveyard-leftover-economics",
-    "title": "The Refrigerator Graveyard: Solving the $1,800/Year Leftover Crisis",
+    "title": "The Refrigerator Graveyard: Planning Leftovers So Less Food Gets Thrown Away",
     "excerpt": "The bottom crisper drawer is where good intentions go to decompose. Here is the mathematical framework for allocating multi-portion meals so zero food is thrown away.",
     "readingTime": "4 min read",
     "category": "Behavioral Economics",
@@ -688,17 +688,17 @@ export const articles: Article[] = [
         {
           "heading": "3. The Dollar Savings of Zero-Waste Planning",
           "body": [
-            "Eliminating $35 in weekly spoiled produce and forgotten proteins returns over $1,800 in annual household capital.",
-            "More importantly, it eliminates daily decision fatigue. When you open your refrigerator at 12:30 PM, lunch is not a riddle to be solved; it is a pre-portioned, mathematically verified keto meal ready to warm."
+            "Every bag of spinach you don't throw out is money you already spent, now eaten instead of binned. Over a year, that adds up.",
+            "More importantly, it eliminates daily decision fatigue. When you open your refrigerator at 12:30 PM, lunch is not a riddle to be solved; it is a portion of last night's dinner, already counted toward today's carbs."
           ]
         }
       ],
-      "conclusion": "Stop buying ingredients without assigned calendar dates. Designing your week around planned multi-portion carryover saves hundreds of dollars a month and keeps your crisper drawer completely clean."
+      "conclusion": "Stop buying ingredients without assigned calendar dates. Designing your week around planned multi-portion carryover means less food in the bin and fewer surprises in the crisper drawer."
     },
     "cta": {
       "eyebrow": "LEFTOVER ECONOMICS",
       "title": "Eliminate food waste with intentional batching.",
-      "description": "Repast accounts for multi-portion recipes across your week, ensuring every prepared protein is scheduled and eaten on time.",
+      "description": "Ketoplate plans leftovers in, so a dish cooked for two meals comes back later in the week and the list buys it once.",
       "buttonText": "Zero-waste planning on iPhone"
     }
   },
@@ -743,7 +743,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "FASTING WINDOW SYNC",
       "title": "Fit high-protein keto into 16:8 or 18:6 eating windows.",
-      "description": "Repast distributes your daily protein and mineral targets across 2 dense meals so you hit your macro floor without late-night snacking.",
+      "description": "Choose two meals a day and Ketoplate plans your calories, protein and carbs across those two meals.",
       "buttonText": "Sync fasting windows on iPhone"
     }
   },
@@ -788,7 +788,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "CLEAN LIPID PROFILES",
       "title": "Cook with thermally stable animal and fruit fats.",
-      "description": "Repast designs recipes around grass-fed tallow, butter, avocado, and extra virgin olive oil, eliminating industrial seed oils.",
+      "description": "Ketoplate's recipes cook with olive oil, avocado oil, butter and coconut oil rather than refined vegetable oils.",
       "buttonText": "Plan clean fats on iPhone"
     }
   },
@@ -832,7 +832,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "GLYCEMIC CONTROL",
       "title": "Stabilize morning blood glucose and cortisol.",
-      "description": "Repast structures evening meals with balanced amino acids and minimal late carbs to reduce excessive nocturnal hepatic glucose output.",
+      "description": "Ketoplate plans every meal, dinner included, under your day's carb cap, and shows the carbs in each one.",
       "buttonText": "Balance evening meals on iPhone"
     }
   },
@@ -878,7 +878,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "KETO ADAPTATION",
       "title": "Transition into ketosis without headaches or fatigue.",
-      "description": "Repast schedules adequate sodium, potassium, and magnesium across whole foods, preventing acute mineral depletion in week one.",
+      "description": "Ketoplate shows the sodium, potassium and magnesium in your planned meals through your first weeks, so you can see what to top up.",
       "buttonText": "Smooth adaptation on iPhone"
     }
   },
@@ -922,7 +922,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "ATHLETIC REFEEDS",
       "title": "Plan targeted workout carbohydrates with surgical timing.",
-      "description": "Repast separates high-intensity training days from rest days, modeling precise peri-workout dextrose thresholds on iPhone.",
+      "description": "Ketoplate keeps every day under your carb cap and sizes meals to your activity level. The 'Build muscle' goal adds protein and a small calorie surplus.",
       "buttonText": "Plan athletic macros on iPhone"
     }
   },
@@ -967,7 +967,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "STRESS & METABOLISM",
       "title": "Maintain deep ketosis during demanding work weeks.",
-      "description": "Repast removes daily meal decision fatigue, keeping your nutrition automated and your ketone production steady when life gets stressful.",
+      "description": "Ketoplate decides the week's meals for you, so a stressful day doesn't start with 'what's for dinner?'",
       "buttonText": "Automate weeknight meals on iPhone"
     }
   },
@@ -1012,7 +1012,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "VISCERAL FAT REDUCTION",
       "title": "Target ectopic and liver fat stores with nutritional precision.",
-      "description": "Repast keeps postprandial insulin low enough to unlock deep visceral adipose mobilization while preserving lean skeletal muscle.",
+      "description": "Ketoplate plans keto meals sized to your calories, with protein set from your body weight and every day under your carb cap.",
       "buttonText": "Target visceral fat on iPhone"
     }
   },
@@ -1055,7 +1055,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "COGNITIVE STAMINA",
       "title": "Maintain razor-sharp mental focus all afternoon.",
-      "description": "Repast designs balanced midday meals that eliminate reactive hypoglycemia and keep your energy completely stable all day on your iPhone.",
+      "description": "Ketoplate plans lunches that fit your carb cap and protein target, so the afternoon doesn't start with a carb-heavy meal.",
       "buttonText": "Plan daytime energy on iPhone"
     }
   },
@@ -1089,7 +1089,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "NUTRITIONAL PRECISION",
       "title": "Buffer your macros against label error margins.",
-      "description": "Repast builds an automatic 10% safety margin into your carbohydrate limit, ensuring FDA label discrepancies never kick you out of ketosis.",
+      "description": "Ketoplate works out nutrition from each ingredient rather than from packaged-food labels, and plans every day under your carb cap.",
       "buttonText": "Build safety margins on iPhone"
     }
   },
@@ -1123,7 +1123,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "VERIFIED INGREDIENTS",
       "title": "Stop trusting crowdsourced database errors.",
-      "description": "Repast uses a curated, medically reviewed ingredient engine with verified polyol subtraction and zero user-generated garbage.",
+      "description": "Ketoplate's nutrition comes from its own curated ingredient table, not crowdsourced entries, with each recipe's numbers worked out from its ingredients.",
       "buttonText": "Verify meal macros on iPhone"
     }
   },
@@ -1157,7 +1157,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "LABEL DECEPTION FILTER",
       "title": "Never let hidden industrial sugars sabotage ketosis.",
-      "description": "Repast plans whole-food recipes with verified single-ingredient staples, bypassing the 61 deceptive aliases food processors use.",
+      "description": "Ketoplate's recipes are built from everyday whole ingredients, so there are far fewer labels to decode.",
       "buttonText": "Eliminate hidden sugars on iPhone"
     }
   },
@@ -1192,7 +1192,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "TRUE NET CARBS",
       "title": "Get meal plans that count real glycemic impact.",
-      "description": "Repast uses authentic polyol glycemic indexing, never deducting high-GI sugar alcohols that spike your blood sugar.",
+      "description": "Ketoplate works out net carbs from each recipe's ingredients rather than trusting a label's 'net carb' claim.",
       "buttonText": "Plan authentic keto on iPhone"
     }
   },
@@ -1227,7 +1227,7 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "RAPID MORNING FUEL",
       "title": "Hit 35g of morning protein in under 5 minutes.",
-      "description": "Repast schedules quick-prep breakfast templates that keep blood sugar flat and hunger silent until afternoon meetings wrap up.",
+      "description": "Choose a short cooking time and Ketoplate plans breakfasts that fit it, under your carb cap.",
       "buttonText": "Plan rapid breakfasts on iPhone"
     }
   },
@@ -1261,19 +1261,19 @@ export const articles: Article[] = [
     "cta": {
       "eyebrow": "DEEP SLEEP & RECOVERY",
       "title": "End nighttime cramps and insomnia on low-carb.",
-      "description": "Repast schedules natural magnesium-dense leafy greens, seeds, and avocado into your evening dinner slots for uninterrupted rest.",
+      "description": "Ketoplate's electrolytes card shows the magnesium in your planned meals during your first weeks, so you can see if you're short.",
       "buttonText": "Optimize evening recovery on iPhone"
     }
   },
   {
     "slug": "why-repast-refuses",
-    "title": "Why Repast Refuses Impossible Meal Plans: The Mathematics of Feasibility",
-    "excerpt": "Most apps cheerfully accept contradictory inputs: 15g net carbs, 160g protein, vegan, 1,200 calories. Repast does something different: it refuses to generate impossible plans.",
+    "title": "Why Ketoplate Refuses Impossible Meal Plans: The Mathematics of Feasibility",
+    "excerpt": "Most apps cheerfully accept contradictory inputs: 15g net carbs, 160g protein, vegan, 1,200 calories. Ketoplate does something different: it refuses to generate impossible plans.",
     "readingTime": "3 min read",
     "category": "Engineering Philosophy",
     "publishedDate": "Sep 4, 2026",
     "content": {
-      "intro": "Open almost any diet app, set your daily carbohydrate limit to 15g, your protein goal to 160g, your caloric ceiling to 1,200, and check the 'Vegan' allergen exclusion. The app will happily generate a meal plan full of impossible micro-servings, fantasy ingredients, and corrupted macros. At Repast, our constraint solver was built with a fundamental principle: honest software must refuse impossible profiles.",
+      "intro": "Open almost any diet app, set your daily carbohydrate limit to 15g, your protein goal to 160g, your calorie ceiling to 1,200, and choose a vegan diet. Many will happily produce a plan anyway, full of tiny servings and numbers that don't add up. Ketoplate was built on a different principle: if your rules can't be met with real recipes, it should say so.",
       "sections": [
         {
           "heading": "1. The Combinatorial Reality of Nutrition",
@@ -1287,16 +1287,16 @@ export const articles: Article[] = [
           "heading": "2. The Dignity of Rejection",
           "body": [
             "When software lies to users to appear accommodating, the user inevitably fails and blames their own willpower.",
-            "Repast's on-device constraint solver models meal planning as an integer linear programming problem. If your constraints conflict, Repast tells you immediately, shows you the mathematical bottleneck, and guides you to a physiologically viable solution before you buy groceries."
+            "Ketoplate's planner checks your rules against its recipes before it plans anything. If they conflict, it tells you, names the rule that narrows things most, and suggests what to loosen, before you buy groceries."
           ]
         }
       ],
-      "conclusion": "We built Repast on unyielding physical honesty. When your meal plan is mathematically validated before you step foot in the kitchen, sticking to your goals ceases to be an emotional battle."
+      "conclusion": "We built Ketoplate on unyielding physical honesty. When your meal plan is mathematically validated before you step foot in the kitchen, sticking to your goals ceases to be an emotional battle."
     },
     "cta": {
       "eyebrow": "MATHEMATICAL FEASIBILITY",
       "title": "A planner that refuses impossible diet profiles.",
-      "description": "Repast solves whole-week diets as a mathematical system. If your constraints conflict, it tells you before you buy the wrong groceries.",
+      "description": "Ketoplate solves whole-week diets as a mathematical system. If your constraints conflict, it tells you before you buy the wrong groceries.",
       "buttonText": "Solve meal constraints on iPhone"
     }
   }

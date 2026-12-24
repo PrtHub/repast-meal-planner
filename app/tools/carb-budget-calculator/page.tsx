@@ -62,27 +62,27 @@ export default function CarbBudgetCalculatorPage() {
   const fatGrams = Math.round(remainingCalories / 9);
 
   return (
-    <div className="min-h-screen bg-[#f7f4ee] text-[#221d19]">
+    <div className="min-h-screen bg-[#f5f7f2] text-[#14281d]">
       <Navbar />
 
       <main className="max-w-4xl mx-auto px-6 py-16">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-[12px] text-[#6e655c] mb-6">
-          <Link href="/" className="hover:text-[#221d19]">Home</Link>
+        <div className="flex items-center gap-2 text-[12px] text-[#4a5b50] mb-6">
+          <Link href="/" className="hover:text-[#14281d]">Home</Link>
           <span>/</span>
-          <Link href="/tools" className="hover:text-[#221d19]">Tools</Link>
+          <Link href="/tools" className="hover:text-[#14281d]">Tools</Link>
           <span>/</span>
-          <span className="text-[#221d19] font-medium">Carb Ceiling Calculator</span>
+          <span className="text-[#14281d] font-medium">Carb Ceiling Calculator</span>
         </div>
 
         <div className="max-w-2xl mb-10">
-          <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
+          <span className="text-[11px] font-bold uppercase tracking-[1.4px] text-[#1e7a46] block mb-2">
             MATHEMATICAL MODEL
           </span>
-          <h1 className="text-[38px] sm:text-[50px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#221d19] mb-4">
+          <h1 className="text-[38px] sm:text-[50px] font-serif-display font-normal tracking-[-1px] leading-[1.05] text-[#14281d] mb-4">
             Carb Ceiling & Macro Budget Calculator
           </h1>
-          <p className="text-[15px] sm:text-[16px] leading-[25px] text-[#6e655c]">
+          <p className="text-[15px] sm:text-[16px] leading-[25px] text-[#4a5b50]">
             Calculates your basal metabolic rate using Mifflin–St Jeor, applies your protein floor,
             and establishes your hard daily net carb ceiling across 5 dietary models.
           </p>
@@ -91,8 +91,8 @@ export default function CarbBudgetCalculatorPage() {
         {/* Calculator Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
           {/* Controls */}
-          <div className="lg:col-span-6 bg-white p-6 sm:p-7 rounded-[22px] border border-[#e6dfd5] shadow-sm space-y-5">
-            <h2 className="text-[18px] font-bold text-[#221d19] border-b border-[#ede6dc] pb-3">
+          <div className="lg:col-span-6 bg-white p-6 sm:p-7 rounded-[22px] border border-[#dfe6da] shadow-sm space-y-5">
+            <h2 className="text-[18px] font-bold text-[#14281d] border-b border-[#e8eee4] pb-3">
               Your Parameters
             </h2>
 
@@ -100,7 +100,7 @@ export default function CarbBudgetCalculatorPage() {
             <div>
               <div className="flex justify-between text-[13px] font-semibold mb-1.5">
                 <span>Bodyweight</span>
-                <span className="tabular-nums text-[#c05621]">{weightKg} kg</span>
+                <span className="tabular-nums text-[#1e7a46]">{weightKg} kg</span>
               </div>
               <input
                 type="range"
@@ -108,43 +108,43 @@ export default function CarbBudgetCalculatorPage() {
                 max="160"
                 value={weightKg}
                 onChange={(e) => setWeightKg(Number(e.target.value))}
-                className="w-full accent-[#c05621]"
+                className="w-full accent-[#1e7a46]"
               />
             </div>
 
             {/* Height & Age */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-[12px] font-medium text-[#6e655c] mb-1">Height (cm)</label>
+                <label className="block text-[12px] font-medium text-[#4a5b50] mb-1">Height (cm)</label>
                 <input
                   type="number"
                   value={heightCm}
                   onChange={(e) => setHeightCm(Number(e.target.value))}
-                  className="w-full p-2.5 rounded-[10px] border border-[#e6dfd5] text-[14px] bg-[#f7f4ee]"
+                  className="w-full p-2.5 rounded-[10px] border border-[#dfe6da] text-[14px] bg-[#f5f7f2]"
                 />
               </div>
               <div>
-                <label className="block text-[12px] font-medium text-[#6e655c] mb-1">Age</label>
+                <label className="block text-[12px] font-medium text-[#4a5b50] mb-1">Age</label>
                 <input
                   type="number"
                   value={age}
                   onChange={(e) => setAge(Number(e.target.value))}
-                  className="w-full p-2.5 rounded-[10px] border border-[#e6dfd5] text-[14px] bg-[#f7f4ee]"
+                  className="w-full p-2.5 rounded-[10px] border border-[#dfe6da] text-[14px] bg-[#f5f7f2]"
                 />
               </div>
             </div>
 
             {/* Sex */}
             <div>
-              <label className="block text-[12px] font-medium text-[#6e655c] mb-1.5">Biological Sex</label>
+              <label className="block text-[12px] font-medium text-[#4a5b50] mb-1.5">Biological Sex</label>
               <div className="grid grid-cols-2 gap-2 text-[13px]">
                 <button
                   type="button"
                   onClick={() => setGender("male")}
                   className={`py-2 rounded-[10px] border font-semibold ${
                     gender === "male"
-                      ? "bg-[#221d19] text-white border-[#221d19]"
-                      : "bg-[#f7f4ee] text-[#6e655c] border-[#e6dfd5]"
+                      ? "bg-[#14281d] text-white border-[#14281d]"
+                      : "bg-[#f5f7f2] text-[#4a5b50] border-[#dfe6da]"
                   }`}
                 >
                   Male
@@ -154,8 +154,8 @@ export default function CarbBudgetCalculatorPage() {
                   onClick={() => setGender("female")}
                   className={`py-2 rounded-[10px] border font-semibold ${
                     gender === "female"
-                      ? "bg-[#221d19] text-white border-[#221d19]"
-                      : "bg-[#f7f4ee] text-[#6e655c] border-[#e6dfd5]"
+                      ? "bg-[#14281d] text-white border-[#14281d]"
+                      : "bg-[#f5f7f2] text-[#4a5b50] border-[#dfe6da]"
                   }`}
                 >
                   Female
@@ -165,11 +165,11 @@ export default function CarbBudgetCalculatorPage() {
 
             {/* Diet Model */}
             <div>
-              <label className="block text-[12px] font-medium text-[#6e655c] mb-1.5">Diet Protocol</label>
+              <label className="block text-[12px] font-medium text-[#4a5b50] mb-1.5">Diet Protocol</label>
               <select
                 value={diet}
                 onChange={(e) => setDiet(e.target.value as DietType)}
-                className="w-full p-2.5 rounded-[10px] border border-[#e6dfd5] text-[13px] bg-[#f7f4ee] font-medium"
+                className="w-full p-2.5 rounded-[10px] border border-[#dfe6da] text-[13px] bg-[#f5f7f2] font-medium"
               >
                 <option value="keto">Keto (Hard 20g Net Carb Ceiling)</option>
                 <option value="low_carb">Low-Carb (75g Net Carb Ceiling)</option>
@@ -181,11 +181,11 @@ export default function CarbBudgetCalculatorPage() {
 
             {/* Activity Level */}
             <div>
-              <label className="block text-[12px] font-medium text-[#6e655c] mb-1.5">Activity Level</label>
+              <label className="block text-[12px] font-medium text-[#4a5b50] mb-1.5">Activity Level</label>
               <select
                 value={activity}
                 onChange={(e) => setActivity(e.target.value as ActivityType)}
-                className="w-full p-2.5 rounded-[10px] border border-[#e6dfd5] text-[13px] bg-[#f7f4ee] font-medium"
+                className="w-full p-2.5 rounded-[10px] border border-[#dfe6da] text-[13px] bg-[#f5f7f2] font-medium"
               >
                 <option value="sitting">Sitting (Desk job, sedentary) · 1.2×</option>
                 <option value="light">Light Activity (1-3 light sessions/wk) · 1.375×</option>
@@ -196,7 +196,7 @@ export default function CarbBudgetCalculatorPage() {
 
             {/* Primary Goal */}
             <div>
-              <label className="block text-[12px] font-medium text-[#6e655c] mb-1.5">Target Direction</label>
+              <label className="block text-[12px] font-medium text-[#4a5b50] mb-1.5">Target Direction</label>
               <div className="grid grid-cols-3 gap-2 text-[12px]">
                 {(["lose", "maintain", "gain"] as const).map((g) => (
                   <button
@@ -205,8 +205,8 @@ export default function CarbBudgetCalculatorPage() {
                     onClick={() => setGoal(g)}
                     className={`py-2 rounded-[10px] border font-semibold capitalize ${
                       goal === g
-                        ? "bg-[#c05621] text-white border-[#c05621]"
-                        : "bg-[#f7f4ee] text-[#6e655c] border-[#e6dfd5]"
+                        ? "bg-[#1e7a46] text-white border-[#1e7a46]"
+                        : "bg-[#f5f7f2] text-[#4a5b50] border-[#dfe6da]"
                     }`}
                   >
                     {g}
@@ -218,28 +218,28 @@ export default function CarbBudgetCalculatorPage() {
 
           {/* Result Output */}
           <div className="lg:col-span-6 flex flex-col justify-between">
-            <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#e6dfd5] shadow-sm mb-6">
-              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#6e655c] block mb-2">
+            <div className="bg-white p-6 sm:p-7 rounded-[22px] border border-[#dfe6da] shadow-sm mb-6">
+              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#4a5b50] block mb-2">
                 DAILY CEILING CALIBRATION
               </span>
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-[44px] font-serif-display text-[#221d19] leading-none tabular-nums">
+                <span className="text-[44px] font-serif-display text-[#14281d] leading-none tabular-nums">
                   {carbGrams}g
                 </span>
-                <span className="text-[15px] font-medium text-[#6e655c]">
+                <span className="text-[15px] font-medium text-[#4a5b50]">
                   {diet === "keto" || diet === "low_carb" ? "Hard Net Carb Ceiling" : "Target Carbs"}
                 </span>
               </div>
 
               {/* Energy stats */}
-              <div className="grid grid-cols-2 gap-3 py-3 border-y border-[#ede6dc] mb-5 text-[13px]">
+              <div className="grid grid-cols-2 gap-3 py-3 border-y border-[#e8eee4] mb-5 text-[13px]">
                 <div>
-                  <span className="text-[#6e655c] block text-[11px]">Calculated TDEE:</span>
-                  <span className="font-bold text-[#221d19] tabular-nums">{tdee} kcal</span>
+                  <span className="text-[#4a5b50] block text-[11px]">Calculated TDEE:</span>
+                  <span className="font-bold text-[#14281d] tabular-nums">{tdee} kcal</span>
                 </div>
                 <div>
-                  <span className="text-[#6e655c] block text-[11px]">Target Calorie Budget:</span>
-                  <span className="font-bold text-[#c05621] tabular-nums">{targetCalories} kcal</span>
+                  <span className="text-[#4a5b50] block text-[11px]">Target Calorie Budget:</span>
+                  <span className="font-bold text-[#1e7a46] tabular-nums">{targetCalories} kcal</span>
                 </div>
               </div>
 
@@ -247,12 +247,12 @@ export default function CarbBudgetCalculatorPage() {
               <div className="space-y-3 mb-6">
                 <div>
                   <div className="flex justify-between text-[12px] font-semibold mb-1">
-                    <span className="text-[#6e655c]">NET CARBS (CAP)</span>
-                    <span className="text-[#221d19] tabular-nums">{carbGrams}g ({carbCalories} kcal)</span>
+                    <span className="text-[#4a5b50]">NET CARBS (CAP)</span>
+                    <span className="text-[#14281d] tabular-nums">{carbGrams}g ({carbCalories} kcal)</span>
                   </div>
-                  <div className="h-2 w-full bg-[#f0ebe2] rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-[#eef2ea] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#6e655c] rounded-full"
+                      className="h-full bg-[#4a5b50] rounded-full"
                       style={{ width: `${Math.min(100, Math.round((carbCalories / targetCalories) * 100))}%` }}
                     />
                   </div>
@@ -260,12 +260,12 @@ export default function CarbBudgetCalculatorPage() {
 
                 <div>
                   <div className="flex justify-between text-[12px] font-semibold mb-1">
-                    <span className="text-[#2e6e7e]">PROTEIN FLOOR</span>
-                    <span className="text-[#221d19] tabular-nums">{proteinGrams}g ({proteinCalories} kcal)</span>
+                    <span className="text-[#2f6ea0]">PROTEIN FLOOR</span>
+                    <span className="text-[#14281d] tabular-nums">{proteinGrams}g ({proteinCalories} kcal)</span>
                   </div>
-                  <div className="h-2 w-full bg-[#f0ebe2] rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-[#eef2ea] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#2e6e7e] rounded-full"
+                      className="h-full bg-[#2f6ea0] rounded-full"
                       style={{ width: `${Math.min(100, Math.round((proteinCalories / targetCalories) * 100))}%` }}
                     />
                   </div>
@@ -273,35 +273,35 @@ export default function CarbBudgetCalculatorPage() {
 
                 <div>
                   <div className="flex justify-between text-[12px] font-semibold mb-1">
-                    <span className="text-[#c99a2e]">HEALTHY FATS</span>
-                    <span className="text-[#221d19] tabular-nums">{fatGrams}g ({remainingCalories} kcal)</span>
+                    <span className="text-[#c98a12]">HEALTHY FATS</span>
+                    <span className="text-[#14281d] tabular-nums">{fatGrams}g ({remainingCalories} kcal)</span>
                   </div>
-                  <div className="h-2 w-full bg-[#f0ebe2] rounded-full overflow-hidden">
+                  <div className="h-2 w-full bg-[#eef2ea] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#c99a2e] rounded-full"
+                      className="h-full bg-[#c98a12] rounded-full"
                       style={{ width: `${Math.min(100, Math.round((remainingCalories / targetCalories) * 100))}%` }}
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 rounded-[14px] bg-[#fdf6f1] border border-[#f0e4d8] text-[13px] text-[#98421a] leading-relaxed">
-                <strong>Why the carb cap is a ceiling:</strong> Repast will never generate a day
-                that exceeds {carbGrams}g. In our 16,933 test simulations, overage is strictly 0g.
+              <div className="p-4 rounded-[14px] bg-[#f1f6ec] border border-[#e6f1da] text-[13px] text-[#17613a] leading-relaxed">
+                <strong>Why the carb cap is a ceiling:</strong> Ketoplate builds every day under
+                your cap before you see it, rather than flagging it after you&apos;ve eaten.
               </div>
             </div>
 
             {/* App Bridge Hook */}
-            <div className="p-6 rounded-[22px] bg-[#221d19] text-[#fff8ee]">
-              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#c05621] block mb-2">
-                AUTOMATED SOLVER
+            <div className="p-6 rounded-[22px] bg-[#14281d] text-[#f5f7f2]">
+              <span className="text-[10px] font-bold uppercase tracking-[1.4px] text-[#1e7a46] block mb-2">
+                FROM NUMBERS TO MEALS
               </span>
               <h3 className="text-[20px] font-serif-display font-normal mb-2">
                 Turn these numbers into 7 days of real meals.
               </h3>
-              <p className="text-[13px] text-[#c5bcb0] leading-[20px] mb-4">
-                The Repast iOS app takes your exact {targetCalories} kcal budget and {carbGrams}g carb ceiling,
-                building a full week and one aisle-grouped shopping list. On-device only.
+              <p className="text-[13px] text-[#a9b8ad] leading-[20px] mb-4">
+                The Ketoplate iOS app takes your exact {targetCalories} kcal budget and {carbGrams}g carb ceiling,
+                building a full week and one aisle-sorted shopping list.
               </p>
               <a
                 href="https://apps.apple.com/app/id6807802664"

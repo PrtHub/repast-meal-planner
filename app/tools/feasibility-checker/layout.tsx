@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Free Diet Constraint Feasibility Checker",
@@ -8,10 +9,11 @@ export const metadata: Metadata = {
     canonical: "/tools/feasibility-checker",
   },
   openGraph: {
-    title: "Free Diet Constraint Feasibility Checker — Repast",
+    images: [OG_IMAGE],
+    title: "Free Diet Constraint Feasibility Checker — Ketoplate",
     description:
       "Test whether your weeknight prep time, diet type, and exclusions create an impossible clash or a fully servable 7-day plan.",
-    url: "https://getrepast.app/tools/feasibility-checker",
+    url: `${SITE.url}/tools/feasibility-checker`,
   },
   twitter: {
     card: "summary_large_image",
@@ -25,9 +27,9 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://getrepast.app" },
-    { "@type": "ListItem", position: 2, name: "Tools", item: "https://getrepast.app/tools" },
-    { "@type": "ListItem", position: 3, name: "Feasibility Checker", item: "https://getrepast.app/tools/feasibility-checker" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE.url}` },
+    { "@type": "ListItem", position: 2, name: "Tools", item: `${SITE.url}/tools` },
+    { "@type": "ListItem", position: 3, name: "Feasibility Checker", item: `${SITE.url}/tools/feasibility-checker` },
   ],
 };
 
@@ -38,11 +40,11 @@ const howToJsonLd = {
   description:
     "Input your dietary constraints to test whether a viable 7-day meal plan is mathematically possible.",
   step: [
-    { "@type": "HowToStep", name: "Select your diet type", text: "Choose from Strict Keto, Low-Carb, High-Protein, Paleo, or Mediterranean." },
-    { "@type": "HowToStep", name: "Set your prep time budget", text: "Choose your maximum weeknight cooking time: 10, 15, 20, 30, or 45+ minutes." },
-    { "@type": "HowToStep", name: "Add ingredient exclusions", text: "Mark any ingredients you need to exclude: dairy, eggs, shellfish, nuts, red meat, pork, soy." },
-    { "@type": "HowToStep", name: "Set macro floors", text: "Enter your minimum daily protein target and maximum net carb ceiling." },
-    { "@type": "HowToStep", name: "Run the diagnostic", text: "View whether your constraints produce a viable plan or identify the exact bottleneck rule causing infeasibility." },
+    { "@type": "HowToStep", name: "Choose what you eat", text: "Pick everything, no red meat, pescatarian or vegetarian." },
+    { "@type": "HowToStep", name: "Set your cooking time", text: "Choose 15, 20 or 30 minutes, an hour, or no limit." },
+    { "@type": "HowToStep", name: "Leave things out", text: "Leave out eggs, dairy or tree nuts, or never see mushrooms." },
+    { "@type": "HowToStep", name: "Choose leftovers", text: "Cook once and eat twice, or something new at each meal." },
+    { "@type": "HowToStep", name: "Read the answer", text: "See whether the app could plan a varied week, and if not, the one rule to loosen." },
   ],
 };
 

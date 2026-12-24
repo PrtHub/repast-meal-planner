@@ -1,78 +1,78 @@
 import Link from "next/link";
 import AppIcon from "./AppIcon";
+import { HEALTH_NOTE, SITE } from "@/lib/site";
+
+const COLUMNS = [
+  {
+    title: "The app",
+    links: [
+      { href: "/#how", label: "How it works" },
+      { href: "/#recipes", label: "Recipes" },
+      { href: "/#avo", label: "Ask Avo" },
+      { href: "/#pricing", label: "Pricing" },
+      { href: "/#faq", label: "Questions" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { href: "/guides", label: "Guides" },
+      { href: "/blog", label: "Blog" },
+      { href: "/tools", label: "Free tools" },
+      { href: "/for", label: "Who it's for" },
+    ],
+  },
+  {
+    title: SITE.name,
+    links: [
+      { href: "/about", label: "About" },
+      { href: "/support", label: "Support" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#e6dfd5] py-12 px-6 bg-[#f7f4ee]">
-      <div className="max-w-6xl mx-auto flex flex-col gap-8">
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-          <div className="max-w-md">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2.5 text-[24px] font-serif-display text-[#221d19] mb-2 hover:opacity-80 transition-opacity"
-            >
-              <AppIcon className="w-7 h-7 rounded-[7px] shrink-0" />
-              <span>Repast</span>
+    <footer className="border-t border-hair bg-paper pb-[calc(44px+env(safe-area-inset-bottom,0px))] pt-14">
+      <div className="mx-auto flex w-full max-w-[1220px] flex-col gap-10 px-[clamp(16px,4.4vw,48px)]">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
+          <div className="col-span-2 flex max-w-[44ch] flex-col gap-3 sm:col-span-3 md:col-span-1">
+            <Link href="/" className="inline-flex items-center gap-2.5 no-underline">
+              <AppIcon className="h-8 w-8 shrink-0" />
+              <span className="font-display text-[20px] leading-none text-ink">{SITE.name}</span>
             </Link>
-            <p className="text-[13px] leading-[20px] text-[#6e655c]">
-              A week of keto, decided. Built on-device for iPhone with zero accounts and zero trackers.
+            <p className="m-0 text-[14px] leading-relaxed text-ink-2">
+              Keto meal plans and one shopping list for the week, on iPhone. No account to make.
             </p>
-            <p className="text-[12px] text-[#a39a90] mt-1.5">
-              Repast is a meal planning tool, not medical advice. Talk to your doctor before starting a keto or low-carb diet.
+            <p className="m-0 text-[13px] leading-relaxed text-ink-3">
+              {SITE.name} is a meal planning tool, not medical advice. {HEALTH_NOTE}
             </p>
           </div>
-
-          <nav aria-label="Website navigation">
-            <ul className="flex flex-wrap items-center gap-x-7 gap-y-2 text-[14px] font-medium text-[#6e655c] pt-1">
-              <li>
-                <Link href="/for" className="hover:text-[#c05621] transition-colors">
-                  Who It&apos;s For
-                </Link>
-              </li>
-              <li>
-                <Link href="/tools" className="hover:text-[#c05621] transition-colors">
-                  Tools
-                </Link>
-              </li>
-              <li>
-                <Link href="/guides" className="hover:text-[#c05621] transition-colors">
-                  Guides
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="hover:text-[#c05621] transition-colors">
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-[#c05621] transition-colors">
-                  About
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <p className="m-0 mb-3 text-[12px] font-bold uppercase tracking-[0.14em] text-ink-3">{col.title}</p>
+              <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="text-[15px] font-medium text-ink-2 no-underline transition-colors hover:text-leaf hover:underline hover:underline-offset-4"
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-
-        {/* Bottom bar */}
-        <div className="pt-6 border-t border-[#ede6dc] flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-[#6e655c]">
-          <p>© {new Date().getFullYear()} Repast. All rights reserved. iPhone is a trademark of Apple Inc.</p>
-          <ul className="flex items-center gap-5 font-medium">
-            <li>
-              <Link href="/privacy" className="hover:text-[#c05621] transition-colors">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="hover:text-[#c05621] transition-colors">
-                Terms
-              </Link>
-            </li>
-            <li>
-              <Link href="/support" className="hover:text-[#c05621] transition-colors">
-                Support
-              </Link>
-            </li>
-          </ul>
+        <div className="flex flex-col gap-3 border-t border-hair pt-5 text-[13px] text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+          <span>
+            © {new Date().getFullYear()} {SITE.name}. iPhone and App Store are trademarks of Apple Inc.
+          </span>
+          <span>Made for iPhone. Prices shown in US dollars.</span>
         </div>
       </div>
     </footer>
