@@ -26,8 +26,16 @@
   --color-protein: #2f6ea0;
   --color-fat: #c98a12;
 
+  /* Night: the cinematic sections on the home page. */
+  --color-forest: #0b1912;
+  --color-forest-2: #10241a;
+  --color-forest-3: #173324;
+  --color-cream: #f3f1e8;
+  --color-zest: #c6e06b;
+
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-accent: var(--font-serif-accent), ui-serif, Georgia, serif;
 
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.1, 1);
 
@@ -102,6 +110,15 @@ blockquote.font-serif-display {
   font-weight: 600;
   letter-spacing: -0.01em;
   font-style: normal;
+}
+
+/* One or two words per headline in the editorial serif, always italic. */
+.accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding-right: 0.04em;
 }
 
 /* The highlighter from the App Store screenshots: lime under green words. */

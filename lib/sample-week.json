@@ -1,0 +1,168 @@
+{
+ "kcal": 1690,
+ "cap": 20,
+ "protein": 140,
+ "days": [
+  {
+   "day": "Mon",
+   "date": 14,
+   "net": 8.8,
+   "kcal": 1689,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "ham-cheese-egg-cups",
+     "title": "Ham and cheese egg cups"
+    },
+    {
+     "slot": "lunch",
+     "id": "tuna-celery-lettuce-cups",
+     "title": "Tuna and celery lettuce cups"
+    },
+    {
+     "slot": "dinner",
+     "id": "pork-chop-sauerkraut",
+     "title": "Pork chops with sauerkraut"
+    }
+   ]
+  },
+  {
+   "day": "Tue",
+   "date": 15,
+   "net": 16.5,
+   "kcal": 1673,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "turkey-sausage-avocado",
+     "title": "Turkey patties with avocado"
+    },
+    {
+     "slot": "lunch",
+     "id": "tuna-avocado-salad",
+     "title": "Tuna avocado salad"
+    },
+    {
+     "slot": "dinner",
+     "id": "beef-lettuce-wraps",
+     "title": "Ginger beef lettuce wraps"
+    }
+   ]
+  },
+  {
+   "day": "Wed",
+   "date": 16,
+   "net": 12.1,
+   "kcal": 1678,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "bacon-avocado-plate",
+     "title": "Bacon and avocado plate"
+    },
+    {
+     "slot": "lunch",
+     "id": "cheddar-chive-omelette",
+     "title": "Cheddar and chive omelette"
+    },
+    {
+     "slot": "dinner",
+     "id": "cobb-salad",
+     "title": "Cobb salad"
+    }
+   ]
+  },
+  {
+   "day": "Thu",
+   "date": 17,
+   "net": 19.8,
+   "kcal": 1736,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "baked-eggs-spinach-feta",
+     "title": "Baked eggs with spinach and feta"
+    },
+    {
+     "slot": "lunch",
+     "id": "tofu-avocado-bowl",
+     "title": "Tofu and avocado bowl"
+    },
+    {
+     "slot": "dinner",
+     "id": "turkey-avocado-salad",
+     "title": "Turkey and avocado chopped salad"
+    }
+   ]
+  },
+  {
+   "day": "Fri",
+   "date": 18,
+   "net": 19.9,
+   "kcal": 1612,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "ham-cheese-egg-cups",
+     "title": "Ham and cheese egg cups"
+    },
+    {
+     "slot": "lunch",
+     "id": "tofu-ginger-spring-onion",
+     "title": "Ginger tofu with spring onion"
+    },
+    {
+     "slot": "dinner",
+     "id": "crispy-tofu-sesame-greens",
+     "title": "Crispy tofu with sesame greens"
+    }
+   ]
+  },
+  {
+   "day": "Sat",
+   "date": 19,
+   "net": 9.9,
+   "kcal": 1767,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "bacon-egg-skillet",
+     "title": "Bacon, egg and avocado skillet"
+    },
+    {
+     "slot": "lunch",
+     "id": "pork-chop-sauerkraut",
+     "title": "Pork chops with sauerkraut"
+    },
+    {
+     "slot": "dinner",
+     "id": "tuna-celery-lettuce-cups",
+     "title": "Tuna and celery lettuce cups"
+    }
+   ]
+  },
+  {
+   "day": "Sun",
+   "date": 20,
+   "net": 16,
+   "kcal": 1710,
+   "meals": [
+    {
+     "slot": "breakfast",
+     "id": "sardine-avocado-plate",
+     "title": "Sardines with smashed avocado"
+    },
+    {
+     "slot": "lunch",
+     "id": "chicken-spinach-lemon-skillet",
+     "title": "Lemon chicken with wilted spinach"
+    },
+    {
+     "slot": "dinner",
+     "id": "goat-cheese-spinach-eggs",
+     "title": "Baked eggs with goat cheese and spinach"
+    }
+   ]
+  }
+ ]
+}

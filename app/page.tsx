@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
-import { FAQ } from "@/components/landing/data";
-import Hero from "@/components/landing/Hero";
-import {
-  AskAvo,
-  CarbCap,
-  Details,
-  Faq,
-  FinalCta,
-  Pricing,
-  Privacy,
-  Recipes,
-  Setup,
-  Tour,
-} from "@/components/landing/Sections";
+import AskAvo from "@/components/home/AskAvo";
+import { Details, Faq, FinalCta, Pricing, Privacy } from "@/components/home/Closing";
+import { FAQ } from "@/components/home/faq";
+import Film from "@/components/home/Film";
+import Hero from "@/components/home/Hero";
+import RealFood from "@/components/home/RealFood";
+import Setup from "@/components/home/Setup";
+import Story from "@/components/home/Story";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,6 +26,12 @@ const faqJsonLd = {
   })),
 };
 
+/*
+ * The home page runs night, day, night: a dark cinematic opening (hero and
+ * film), the light middle where the app explains itself, a dark tour, and so
+ * on to a dark close. Every phone plays a recording of the real app, and the
+ * film is made from the app's own recipes, numbers and screens.
+ */
 export default function HomePage() {
   return (
     <>
@@ -39,13 +39,13 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
-      <Navbar />
-      <main id="main">
+      <Navbar tone="dark" />
+      <main id="main" className="bg-forest">
         <Hero />
-        <CarbCap />
+        <Film />
         <Setup />
-        <Tour />
-        <Recipes />
+        <RealFood />
+        <Story />
         <AskAvo />
         <Details />
         <Privacy />
