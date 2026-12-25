@@ -1266,7 +1266,7 @@ export const articles: Article[] = [
     }
   },
   {
-    "slug": "why-repast-refuses",
+    "slug": "why-ketoplate-refuses",
     "title": "Why Ketoplate Refuses Impossible Meal Plans: The Mathematics of Feasibility",
     "excerpt": "Most apps cheerfully accept contradictory inputs: 15g net carbs, 160g protein, vegan, 1,200 calories. Ketoplate does something different: it refuses to generate impossible plans.",
     "readingTime": "3 min read",

@@ -1,5 +1,12 @@
 {
-  "name": "repast-meal-planner",
+  // Renamed from "repast-meal-planner" on 2026-12-25 (the Worker too).
+  //
+  // Domains (ketoplate.app, www.ketoplate.app) are attached in
+  // the dashboard: Workers & Pages > ketoplate-site > Settings > Domains &
+  // Routes. Don't add "routes" here unless it lists every one of them: deploy
+  // replaces the Worker's custom domains with the list here, so a domain left
+  // out is detached and stops resolving. Without "routes", deploy leaves them.
+  "name": "ketoplate-site",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./out",

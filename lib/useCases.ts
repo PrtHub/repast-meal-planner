@@ -7,7 +7,7 @@ export interface UseCase {
   readingTime: string;
   heroMetrics: { label: string; value: string }[];
   painPoints: { title: string; description: string }[];
-  theRepastSolution: { title: string; description: string }[];
+  theKetoplateSolution: { title: string; description: string }[];
   sampleMealPlan: {
     mealName: string;
     dish: string;
@@ -60,7 +60,7 @@ export const useCases: UseCase[] = [
         "description": "Typing raw ingredients, weighing butter pats, and scanning barcodes into a food diary app feels like administrative homework after a long workday, leading to 80% abandonment within three weeks."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Upfront Mathematical Constraint Solving",
         "description": "Ketoplate plans your whole week upfront. Every day is under your carb cap, protein is set from your body weight, and dinners are decided before Monday starts."
@@ -156,7 +156,7 @@ export const useCases: UseCase[] = [
         "description": "GLP-1 medications delay gastric emptying. Eating traditional high-fat keto foods causes premature fullness before the patient hits their vital daily protein floor."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Protein-First Constraint Modeling",
         "description": "Ketoplate sets protein first, at 1.8g per kilogram of body weight on keto, then fills the rest of your calories, with every day under your carb cap."
@@ -261,7 +261,7 @@ export const useCases: UseCase[] = [
         "description": "Packaged diabetic snacks frequently utilize maltitol, modified starches, and tapioca fiber that cause massive CGM glucose spikes despite claiming to be sugar-free."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Hard Mathematical Carb Ceilings",
         "description": "Ketoplate plans every day under 20g net carbs, with the carbs in each meal shown, so you know what you're eating before you eat it."
@@ -365,7 +365,7 @@ export const useCases: UseCase[] = [
         "description": "Chugging 60g to 90g of maltodextrin gels per hour during long events frequently causes severe gastric cramping, nausea, and emergency porta-potty stops."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Metabolic Fat-Adaptation Protocols",
         "description": "Ketoplate plans keto meals sized to your activity level, with every day under your carb cap, so your training sits on a steady keto base."
@@ -470,7 +470,7 @@ export const useCases: UseCase[] = [
         "description": "Drinking butter coffee and eating fat bombs fills caloric allowances without providing the critical essential amino acids required for myofibrillar protein synthesis."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Unyielding 1.8g/kg Protein Floors",
         "description": "Ketoplate sets protein first, from your body weight, and the 'Build muscle' goal adds a small calorie surplus."
@@ -574,7 +574,7 @@ export const useCases: UseCase[] = [
         "description": "Buying specialized 'keto foods' alongside standard groceries results in inflated supermarket bills and half-eaten items spoiling across crowded refrigerator shelves."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Modular Base-Protein Architecture",
         "description": "Ketoplate's dinners are real food, like roast chicken with vegetables, that a non-keto partner can happily eat, with a side of rice or potatoes if they want."
@@ -670,7 +670,7 @@ export const useCases: UseCase[] = [
         "description": "Buying ingredients without a strict calendar schedule leads to throwing away $35 of spoiled produce and proteins every single Sunday."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Unit-Cost Protein Optimization",
         "description": "Ketoplate's recipes are built from ordinary supermarket ingredients like eggs, chicken thighs, canned fish and ground beef, not specialty products."
@@ -766,7 +766,7 @@ export const useCases: UseCase[] = [
         "description": "Out of sight is out of mind. Vegetables placed in crisper drawers cease to exist until they rot, triggering cycles of shame and food waste."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Single-Decision Weekly Generation",
         "description": "Answer the questions once and Ketoplate builds the whole week, with each recipe in cook mode as one step at a time."
@@ -851,7 +851,7 @@ export const useCases: UseCase[] = [
         "description": "Eating heavy meals right before sleeping at 8:00 AM disrupts melatonin, impairs deep sleep, and worsens insulin resistance caused by circadian rhythm inversion."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Portable Grab-and-Go Shift Slots",
         "description": "Ketoplate plans leftovers in, so some meals are already cooked and ready to pack."
@@ -943,7 +943,7 @@ export const useCases: UseCase[] = [
         "description": "Dumping 3,000mg of sodium through rapid kidney natriuresis causes severe 'keto flu' that makes 50% of beginners quit within 96 hours."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Pre-Calculated Verified Recipes",
         "description": "Every recipe in Ketoplate has its net carbs worked out from its ingredients, so you never calculate or subtract anything yourself."
@@ -1028,7 +1028,7 @@ export const useCases: UseCase[] = [
         "description": "Breaking a 16-hour fast with high-fat, high-carb foods causes extreme reactive hypoglycemia, leaving you sleepy and groggy at 1:30 PM."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Biphasic Asymmetric Caloric Budgeting",
         "description": "Choose two meals a day and Ketoplate plans your calories, protein and carbs across those two meals."
@@ -1120,7 +1120,7 @@ export const useCases: UseCase[] = [
         "description": "Removing dairy often leaves dieters wondering where to get healthy cooking fats without relying on toxic industrial seed oils."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "100% Dairy-Free Exclusion Filter",
         "description": "Leave out dairy and Ketoplate plans no recipe with butter, ghee, cream, cheese or yogurt. Meals cook with olive oil, avocado oil and coconut oil instead."
@@ -1205,7 +1205,7 @@ export const useCases: UseCase[] = [
         "description": "Boredom and sedentary desk work lead to mindless afternoon snacking on pretzels, chips, and sodas that destroy metabolic focus."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "Zero-Somnolence Lunch Architecture",
         "description": "Ketoplate plans lunches that fit your carb cap and protein target, so the afternoon doesn't start with a carb-heavy meal."
@@ -1290,7 +1290,7 @@ export const useCases: UseCase[] = [
         "description": "Many vegetarian keto eaters resort to ultra-processed soy isolates and industrial seed oil burgers packed with inflammatory additives to hit their protein targets."
       }
     ],
-    "theRepastSolution": [
+    "theKetoplateSolution": [
       {
         "title": "High-Bioavailability Vegetarian Anchors",
         "description": "Ketoplate's vegetarian plans lean on eggs, cheese, Greek yogurt, tofu, nuts and seeds, with every day under 20g net carbs."

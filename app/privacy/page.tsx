@@ -65,7 +65,7 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
           <p className="text-[15px] text-[#4a5b50]">
-            Effective date: October 6, 2026
+            Effective date: December 25, 2026
           </p>
           <p className="text-[15px] text-[#4a5b50] mt-2">
             Ketoplate is a meal-planning app made by Pritam Ghosh (&ldquo;we&rdquo;, &ldquo;us&rdquo;).
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
               </li>
               <li className="flex gap-2">
                 <span className="text-[#1e7a46] shrink-0 font-bold">→</span>
-                <span><strong className="text-[#14281d]">A few things do leave your phone</strong>, each for a specific reason: buying a subscription (Apple and RevenueCat), anonymous usage analytics about onboarding (Mixpanel), questions you choose to ask the recipe assistant (our server, then an AI provider), and checking for app updates (Expo).</span>
+                <span><strong className="text-[#14281d]">A few things do leave your phone</strong>, each for a specific reason: buying a subscription (Apple and RevenueCat), anonymous usage analytics (Mixpanel), questions you choose to ask the recipe assistant (our server, then an AI provider), and checking for app updates (Expo).</span>
               </li>
               <li className="flex gap-2">
                 <span className="text-[#1e7a46] shrink-0 font-bold">✓</span>
@@ -147,6 +147,7 @@ export default function PrivacyPage() {
                 <li><strong className="text-[#14281d]">Which setup screens you view and complete</strong>, and how long each takes.</li>
                 <li><strong className="text-[#14281d]">Plan events</strong>: that a plan was built and how long it took, or that one could not be built, with a short reason. The reason may mention a dietary restriction you chose, such as an allergy.</li>
                 <li><strong className="text-[#14281d]">Subscription screen events</strong>: that it was shown, which plan you selected, and whether a purchase started, was cancelled, failed or was restored.</li>
+                <li><strong className="text-[#14281d]">Rating requests</strong>: that the app asked Apple to show its rating window, and whether that was after you finished a day or a week. Apple never tells us whether you rated, or what you gave. Your rating goes to Apple, not to us.</li>
                 <li><strong className="text-[#14281d]">How you heard about Ketoplate</strong>, if you answered that question, including anything you typed under &ldquo;Other&rdquo;.</li>
               </ul>
               <p className="text-[#4a5b50] mb-2">

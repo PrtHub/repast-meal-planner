@@ -2,13 +2,12 @@
  * One place for the facts every page repeats: the name, the domain, the store
  * link and the prices. Change them here, not in the pages.
  *
- * The domain is still getrepast.app: the app's legal links point there and the
- * new domain has not been bought yet. When it moves, change SITE_URL and add a
- * redirect from the old host.
+ * The domain is ketoplate.app (the old getrepast.app was retired on
+ * 2026-12-25).
  */
 export const SITE = {
   name: "Ketoplate",
-  url: "https://getrepast.app",
+  url: "https://ketoplate.app",
   tagline: "Your keto week, planned.",
   description:
     "Ketoplate plans a week of keto meals sized to your calories, keeps every day under your carb cap, and gives you one shopping list. 150+ photographed recipes and Avo to answer questions. iPhone.",

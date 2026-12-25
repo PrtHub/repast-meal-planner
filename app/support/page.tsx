@@ -148,7 +148,8 @@ export default function SupportPage() {
         </header>
 
         {/* Direct Contact Highlight Card */}
-        <section className="mb-16 p-8 sm:p-10 rounded-[28px] bg-white border border-[#dfe6da] shadow-[0_4px_24px_rgba(20,40,29,0.04)]">
+        {/* #contact: where the app's Settings › Send feedback lands. */}
+        <section id="contact" className="mb-16 scroll-mt-24 p-8 sm:p-10 rounded-[28px] bg-white border border-[#dfe6da] shadow-[0_4px_24px_rgba(20,40,29,0.04)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[1.3px] text-[#1e7a46] block mb-1">

@@ -200,7 +200,7 @@ export default async function SingleUseCasePage({ params }: UseCasePageProps) {
                 HOW KETOPLATE SOLVES IT
               </span>
               <div className="space-y-4">
-                {uc.theRepastSolution.map((item, idx) => (
+                {uc.theKetoplateSolution.map((item, idx) => (
                   <div key={idx}>
                     <h3 className="text-[15px] font-bold text-[#14281d] mb-1">
                       {item.title}
