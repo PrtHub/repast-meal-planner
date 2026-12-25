@@ -96,6 +96,8 @@ export default function AboutPage() {
               alt="Lemon chicken with wilted spinach, one of the recipes in Ketoplate"
               width={640}
               height={640}
+              preload
+              fetchPriority="high"
               sizes="440px"
               className="aspect-square w-full rounded-full object-cover shadow-[0_40px_80px_-30px_rgba(20,40,29,0.5)]"
             />

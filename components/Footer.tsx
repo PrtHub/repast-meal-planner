@@ -35,7 +35,7 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-hair bg-paper pb-[calc(44px+env(safe-area-inset-bottom,0px))] pt-14">
+    <footer className="cv-auto border-t border-hair bg-paper pb-[calc(44px+env(safe-area-inset-bottom,0px))] pt-14">
       <div className="mx-auto flex w-full max-w-[1220px] flex-col gap-10 px-[clamp(16px,4.4vw,48px)]">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))]">
           <div className="col-span-2 flex max-w-[44ch] flex-col gap-3 sm:col-span-3 md:col-span-1">

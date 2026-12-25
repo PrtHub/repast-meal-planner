@@ -14,7 +14,7 @@ const jakarta = Plus_Jakarta_Sans({
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic",
   variable: "--font-serif-accent",
   display: "swap",
 });

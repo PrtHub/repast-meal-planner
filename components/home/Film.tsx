@@ -19,44 +19,67 @@ const CHAPTERS = [
 export default function Film() {
   const frame = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement | null>(null);
+  const cleanupRef = useRef<(() => void) | null>(null);
   const [chapter, setChapter] = useState(0);
 
   useEffect(() => {
     const el = frame.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let active = false;
+    let last = "";
+
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
       const e = 1 - Math.pow(1 - p, 3);
-      el.style.transform = `scale(${(0.86 + 0.14 * e).toFixed(4)})`;
-      el.style.borderRadius = `${(44 - 16 * e).toFixed(1)}px`;
+      const next = (0.86 + 0.14 * e).toFixed(4);
+      if (next !== last) {
+        last = next;
+        el.style.transform = `scale(${next})`;
+      }
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (active && !raf) raf = requestAnimationFrame(update);
     };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        active = entry.isIntersecting;
+        if (active) onScroll();
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(el);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
 
+  useEffect(() => {
+    return () => cleanupRef.current?.();
+  }, []);
+
   const onReady = useCallback((v: HTMLVideoElement) => {
+    cleanupRef.current?.();
     video.current = v;
     const tick = () => {
       let i = 0;
       CHAPTERS.forEach((c, k) => {
         if (v.currentTime >= c.t) i = k;
       });
-      setChapter(i);
+      setChapter((prev) => (prev === i ? prev : i));
     };
     v.addEventListener("timeupdate", tick);
+    cleanupRef.current = () => v.removeEventListener("timeupdate", tick);
   }, []);
 
   const seek = (t: number) => {

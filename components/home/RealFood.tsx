@@ -12,7 +12,7 @@ const SLOT: Record<string, string> = { breakfast: "Breakfast", lunch: "Lunch", d
 
 export default function RealFood() {
   return (
-    <section id="recipes" aria-labelledby="food-title" className={`scroll-mt-16 overflow-hidden bg-paper !pt-0 ${SECTION}`}>
+    <section id="recipes" aria-labelledby="food-title" className={`cv-auto scroll-mt-16 overflow-hidden bg-paper !pt-0 ${SECTION}`}>
       <div className={WRAP}>
         <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div className="flex flex-col gap-6">

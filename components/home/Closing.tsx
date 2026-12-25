@@ -71,7 +71,7 @@ function Icon({ children }: { children: React.ReactNode }) {
 
 export function Details() {
   return (
-    <section aria-labelledby="details-title" className={`bg-paper !pt-0 ${SECTION}`}>
+    <section aria-labelledby="details-title" className={`cv-auto bg-paper !pt-0 ${SECTION}`}>
       <div className={WRAP}>
         <div className="mb-[clamp(40px,5vw,72px)] flex flex-col gap-6">
           <Kicker>The details</Kicker>
@@ -167,7 +167,7 @@ const LEAVES = [
 
 export function Privacy() {
   return (
-    <section aria-labelledby="privacy-title" className={`relative isolate overflow-hidden bg-forest text-cream ${SECTION}`}>
+    <section aria-labelledby="privacy-title" className={`cv-auto relative isolate overflow-hidden bg-forest text-cream ${SECTION}`}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-[-10%] top-[-20%] h-[900px] w-[900px] rounded-full bg-[radial-gradient(closest-side,rgba(30,122,70,0.38),transparent)]" />
         <div className="grain absolute inset-0" />
@@ -327,7 +327,7 @@ const ORBIT = [
 
 export function FinalCta() {
   return (
-    <section id="download" aria-labelledby="final-title" className="relative isolate overflow-hidden bg-forest text-cream">
+    <section id="download" aria-labelledby="final-title" className="cv-auto relative isolate overflow-hidden bg-forest text-cream">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute left-1/2 top-1/2 h-[1000px] w-[1000px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(30,122,70,0.55),transparent)]" />
         <div className="grain absolute inset-0" />

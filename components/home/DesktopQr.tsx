@@ -22,6 +22,8 @@ export default function DesktopQr() {
         alt="QR code for Ketoplate on the App Store"
         width={92}
         height={92}
+        loading="lazy"
+        decoding="async"
         className="h-[92px] w-[92px] rounded-[14px] bg-white p-2"
       />
       <p className="m-0 max-w-[18ch] text-[14px] text-white/85">Or scan with your iPhone camera to open it there.</p>

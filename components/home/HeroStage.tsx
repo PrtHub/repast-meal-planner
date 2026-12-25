@@ -18,17 +18,33 @@ export default function HeroStage() {
     const el = stage.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
+    let active = true;
+    let last = "";
+
     const update = () => {
       raf = 0;
-      const p = Math.min(1, Math.max(0, window.scrollY / 640));
-      el.style.setProperty("--p", p.toFixed(4));
+      const next = Math.min(1, Math.max(0, window.scrollY / 640)).toFixed(4);
+      if (next !== last) {
+        last = next;
+        el.style.setProperty("--p", next);
+      }
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      if (active && !raf) raf = requestAnimationFrame(update);
     };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        active = entry.isIntersecting;
+        if (active) onScroll();
+      },
+      { rootMargin: "120px 0px" },
+    );
+    io.observe(el);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      io.disconnect();
       window.removeEventListener("scroll", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
@@ -49,59 +65,59 @@ export default function HeroStage() {
 
       {/* Left: the week */}
       <div
-        className="absolute left-1/2 top-[11%] z-10 w-[calc(var(--w)*0.9)]"
+        className="absolute left-1/2 top-[11%] z-10 w-[calc(var(--w)*0.9)] will-change-transform"
         style={{
           transform:
             "translateX(calc(-50% - var(--w) * 0.86 - var(--p) * 34px)) rotate(calc(-7deg - var(--p) * 4deg))",
         }}
       >
-        <div className="animate-settle [animation-delay:260ms]">
+        <div className="animate-settle [animation-delay:120ms]">
           <Phone
-          still="/media/hero-week.webp"
-          label="The Week screen in the app: Thursday at 19.8 of 20g net carbs, with breakfast logged and lunch and dinner to come"
-          sizes="(max-width: 768px) 190px, 290px"
-          className="w-full"
-        />
+            still="/media/hero-week.webp"
+            label="The Week screen in the app: Thursday at 19.8 of 20g net carbs, with breakfast logged and lunch and dinner to come"
+            eager
+            sizes="(max-width: 768px) 190px, 290px"
+            className="w-full"
+          />
         </div>
       </div>
 
       {/* Right: a recipe */}
       <div
-        className="absolute left-1/2 top-[11%] z-10 w-[calc(var(--w)*0.9)]"
+        className="absolute left-1/2 top-[11%] z-10 w-[calc(var(--w)*0.9)] will-change-transform"
         style={{
           transform:
             "translateX(calc(-50% + var(--w) * 0.86 + var(--p) * 34px)) rotate(calc(7deg + var(--p) * 4deg))",
         }}
       >
-        <div className="animate-settle [animation-delay:340ms]">
+        <div className="animate-settle [animation-delay:180ms]">
           <Phone
-          still="/media/hero-recipe.webp"
-          label="A recipe in the app: tofu and avocado bowl, 594 kcal, 7.1g net carbs, 39g protein and 46g fat, ready in 12 minutes"
-          sizes="(max-width: 768px) 190px, 290px"
-          className="w-full"
-        />
+            still="/media/hero-recipe.webp"
+            label="A recipe in the app: tofu and avocado bowl, 594 kcal, 7.1g net carbs, 39g protein and 46g fat, ready in 12 minutes"
+            eager
+            sizes="(max-width: 768px) 190px, 290px"
+            className="w-full"
+          />
         </div>
       </div>
 
-      {/* Centre: today */}
+      {/* Centre: today (LCP element — rendered immediately without opacity:0 delay) */}
       <div
-        className="absolute left-1/2 top-0 z-20 w-[var(--w)]"
+        className="absolute left-1/2 top-0 z-20 w-[var(--w)] will-change-transform"
         style={{ transform: "translateX(-50%) translateY(calc(var(--p) * -28px))" }}
       >
-        <div className="animate-settle [animation-delay:120ms]">
-          <Phone
+        <Phone
           still="/media/hero-today.webp"
           label="The Today screen in the app: 15.7g of 20g net carbs left, breakfast eaten, and a tofu and avocado bowl up next for lunch"
           priority
           sizes="(max-width: 768px) 210px, 320px"
           className="w-full"
         />
-        </div>
       </div>
 
       {/* Pull-out: the week's carbs, every day under the cap */}
       <div
-        className="absolute z-30 hidden animate-rise rounded-[22px] bg-cream/95 p-4 pb-3.5 text-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,0.65)] backdrop-blur min-[1420px]:block [animation-delay:700ms]"
+        className="absolute z-30 hidden animate-rise rounded-[22px] bg-cream/95 p-4 pb-3.5 text-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,0.65)] backdrop-blur min-[1420px]:block [animation-delay:420ms]"
         style={{ right: "calc(50% + var(--w) * 1.44)", top: "9%" }}
       >
         <p className="m-0 text-[12px] font-bold uppercase tracking-[0.12em] text-leaf">Sam&apos;s week</p>
@@ -125,7 +141,7 @@ export default function HeroStage() {
 
       {/* Pull-out: one list for the week */}
       <div
-        className="absolute z-30 hidden animate-rise items-center gap-3 rounded-[22px] bg-cream/95 py-3.5 pl-3.5 pr-5 text-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,0.65)] backdrop-blur min-[1420px]:flex [animation-delay:860ms]"
+        className="absolute z-30 hidden animate-rise items-center gap-3 rounded-[22px] bg-cream/95 py-3.5 pl-3.5 pr-5 text-ink shadow-[0_30px_60px_-24px_rgba(0,0,0,0.65)] backdrop-blur min-[1420px]:flex [animation-delay:540ms]"
         style={{ left: "calc(50% + var(--w) * 1.42)", top: "24%" }}
       >
         <Avo mood="happy" className="h-11 w-11 flex-none" />

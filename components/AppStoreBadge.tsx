@@ -10,6 +10,8 @@ interface AppStoreBadgeProps {
   /** White badge for dark grounds. */
   tone?: "dark" | "light";
   note?: string;
+  /** Set true for above-the-fold hero badges; below-the-fold badges stay lazy. */
+  priority?: boolean;
 }
 
 const noSubscribe = () => () => {};
@@ -32,6 +34,7 @@ export default function AppStoreBadge({
   showPlatformNote = true,
   tone = "dark",
   note = PRICING.ctaNote,
+  priority = false,
 }: AppStoreBadgeProps) {
   const android = useIsAndroid();
 
@@ -62,6 +65,8 @@ export default function AppStoreBadge({
           alt="Download on the App Store"
           width={162}
           height={54}
+          loading={priority ? "eager" : "lazy"}
+          decoding="async"
           className="h-[54px] w-auto"
         />
       </a>

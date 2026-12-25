@@ -5,27 +5,10 @@ type Clip = { clip: string; label: string };
 
 export type Finish = "natural" | "graphite" | "silver";
 
-/**
- * The metal band in each finish: a broad light falloff over a conic sweep, so
- * the rounded corners catch light the way a real band does. `btn` is the side
- * buttons, lit across their width.
- */
-const FINISH: Record<Finish, { band: string; rim: string; btn: string }> = {
-  natural: {
-    band: "linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,rgba(255,255,255,.14) 100%),conic-gradient(from 215deg,#6a675f,#c9c4ba 7%,#8a857c 15%,#55524c 30%,#9b968c 44%,#ddd8ce 51%,#857f76 58%,#57534d 74%,#aba69c 88%,#6a675f)",
-    rim: "rgba(255,255,255,.3)",
-    btn: "linear-gradient(90deg,#57534d,#c4bfb5 45%,#6c6860)",
-  },
-  graphite: {
-    band: "linear-gradient(160deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,rgba(255,255,255,.1) 100%),conic-gradient(from 215deg,#1b1d1d,#6b706d 7%,#2b2e2d 15%,#141616 30%,#3a3e3c 44%,#7e8481 51%,#2c2f2e 58%,#151717 74%,#4f5451 88%,#1b1d1d)",
-    rim: "rgba(255,255,255,.16)",
-    btn: "linear-gradient(90deg,#141616,#5c615e 45%,#1e2120)",
-  },
-  silver: {
-    band: "linear-gradient(160deg,rgba(255,255,255,.4) 0%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 72%,rgba(255,255,255,.2) 100%),conic-gradient(from 215deg,#9ea2a5,#f1f2f3 7%,#c0c4c6 15%,#888c8f 30%,#cfd2d4 44%,#ffffff 51%,#b5b9bb 58%,#8a8e91 74%,#dcdfe0 88%,#9ea2a5)",
-    rim: "rgba(255,255,255,.55)",
-    btn: "linear-gradient(90deg,#8a8e91,#eef0f1 45%,#a2a6a9)",
-  },
+const FINISH_CLASS: Record<Finish, { band: string; btn: string }> = {
+  natural: { band: "phone-band-natural", btn: "phone-btn-natural" },
+  graphite: { band: "phone-band-graphite", btn: "phone-btn-graphite" },
+  silver: { band: "phone-band-silver", btn: "phone-btn-silver" },
 };
 
 /** Side buttons, in phone widths: action, volume up, volume down; then the side button. */
@@ -53,6 +36,7 @@ export default function Phone({
   active = 0,
   still,
   priority = false,
+  eager = false,
   sizes = "330px",
   className = "",
   tilt = 0,
@@ -65,14 +49,17 @@ export default function Phone({
   active?: number;
   /** A still capture of the app instead of a recording (label is its alt text). */
   still?: string;
+  /** Preload + high fetchPriority for the primary above-the-fold LCP phone. */
   priority?: boolean;
+  /** Load eagerly at lower priority for secondary above-the-fold phones. */
+  eager?: boolean;
   sizes?: string;
   className?: string;
   tilt?: number;
   finish?: Finish;
 }) {
   const list: Clip[] = still ? [] : (clips ?? (clip ? [{ clip, label }] : []));
-  const f = FINISH[finish];
+  const f = FINISH_CLASS[finish];
   return (
     <div
       className={`@container relative aspect-[1000/2094] ${className}`}
@@ -82,27 +69,13 @@ export default function Phone({
         <div
           key={`${b.side}${b.top}`}
           aria-hidden="true"
-          className={`absolute w-[1.15cqw] rounded-[0.7cqw] ${b.side === "l" ? "left-[-0.8cqw]" : "right-[-0.8cqw]"}`}
-          style={{ top: `${b.top}cqw`, height: `${b.h}cqw`, background: f.btn }}
+          className={`absolute w-[1.15cqw] rounded-[0.7cqw] ${f.btn} ${b.side === "l" ? "left-[-0.8cqw]" : "right-[-0.8cqw]"}`}
+          style={{ top: `${b.top}cqw`, height: `${b.h}cqw` }}
         />
       ))}
 
       {/* The band */}
-      <div
-        className="absolute inset-0 rounded-[17.8cqw] p-[1.3cqw]"
-        style={{
-          background: f.band,
-          boxShadow: [
-            `inset 0 0 0 .28cqw ${f.rim}`,
-            "inset 0 .5cqw .6cqw -.3cqw rgba(255,255,255,.35)",
-            "inset 0 -.5cqw .6cqw -.3cqw rgba(0,0,0,.35)",
-            "0 .25cqw .5cqw rgba(0,0,0,.35)",
-            "0 4cqw 8cqw -2cqw rgba(0,0,0,.45)",
-            "0 16cqw 26cqw -8cqw rgba(0,0,0,.6)",
-            "0 34cqw 50cqw -18cqw rgba(0,0,0,.5)",
-          ].join(","),
-        }}
-      >
+      <div className={`phone-band ${f.band} absolute inset-0 rounded-[17.8cqw] p-[1.3cqw]`}>
         {/* The black glass border, with a dark seam where it meets the band */}
         <div className="h-full rounded-[16.5cqw] bg-[#050606] p-[2.1cqw] shadow-[0_0_0_.22cqw_rgba(0,0,0,.85),inset_0_0_0_.2cqw_rgba(255,255,255,.07)]">
           <div className="@container relative h-full overflow-hidden rounded-[14.4cqw] bg-paper">
@@ -111,7 +84,9 @@ export default function Phone({
                 src={still}
                 alt={label}
                 fill
-                priority={priority}
+                preload={priority}
+                loading={priority ? undefined : eager ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : eager ? "low" : undefined}
                 sizes={sizes}
                 className="object-cover object-top"
               />
